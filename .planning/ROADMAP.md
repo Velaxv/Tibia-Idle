@@ -6,7 +6,7 @@ A two-phase journey to build a high-fidelity client-side browser Idle RPG inspir
 
 ## Phases
 
-- [ ] **Phase 1: Core Engine & Vocation MVP** - Setup character selection, 2s combat engine, vocation-specific skills/passives, and a scrolling log.
+- [x] **Phase 1: Core Engine & Vocation MVP** - Setup character selection, 2s combat engine, vocation-specific skills/passives, and a scrolling log.
 - [ ] **Phase 2: Persistence & Offline Progress** - Implement state saving/loading and offline progress delta calculations.
 
 ## Phase Details
@@ -30,11 +30,11 @@ A two-phase journey to build a high-fidelity client-side browser Idle RPG inspir
 Plans:
 **Wave 1**
 
-- [ ] 01-01: Types, Vocation Strategy & Character Selection UI
+- [x] 01-01: Types, Vocation Strategy & Character Selection UI
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 01-02: Combat Engine Loop, Monk passive, Tibia Log & Stats HUD
+- [x] 01-02: Combat Engine Loop, Monk passive, Tibia Log & Stats HUD
 
 ### Phase 2: Persistence & Offline Progress
 
@@ -57,5 +57,5 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Core Engine & Vocation MVP | 0/2 | Not started | - |
+| 1. Core Engine & Vocation MVP | 2/2 | Complete | 2026-07-01 |
 | 2. Persistence & Offline Progress | 0/1 | Not started | - |
