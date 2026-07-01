@@ -1,5 +1,3 @@
-import BigNumber from 'bignumber.js';
-
 export type VocationType = 'KNIGHT' | 'PALADIN' | 'SORCERER' | 'DRUID' | 'MONK';
 
 export interface Skill {

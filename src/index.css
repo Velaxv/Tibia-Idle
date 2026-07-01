@@ -123,3 +123,473 @@ h1, h2, h3, h4, h5, h6 {
 .reset-button:active {
   transform: translateY(0);
 }
+
+/* ==========================================
+   Combat Simulator & Log Styles
+   ========================================== */
+
+.combat-simulator-container {
+  display: flex;
+  flex: 1;
+  padding: 24px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Defeat Screen */
+.defeat-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 50vh;
+}
+
+.defeat-card {
+  background-color: var(--color-card);
+  border: 2px solid var(--color-destructive);
+  border-radius: 16px;
+  padding: 48px;
+  text-align: center;
+  max-width: 500px;
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.2);
+  animation: pulse-border 2s infinite alternate;
+}
+
+.defeat-icon {
+  color: var(--color-destructive);
+  margin-bottom: 24px;
+}
+
+.defeat-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--color-destructive);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.defeat-text {
+  font-size: 16px;
+  color: var(--color-text-muted);
+  margin-bottom: 32px;
+}
+
+.select-vocation-btn {
+  background-color: var(--color-accent);
+  color: #000;
+  border: none;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 12px 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px -1px rgba(251, 191, 36, 0.3);
+}
+
+.select-vocation-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(251, 191, 36, 0.5);
+  filter: brightness(1.1);
+}
+
+/* Simulator Grid */
+.simulator-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .simulator-grid {
+    grid-template-columns: 5fr 5fr;
+  }
+}
+
+/* HUD Panels */
+.hud-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hud-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.hud-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 8px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.char-name-voc {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.char-name-voc h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.voc-badge {
+  background-color: rgba(251, 191, 36, 0.1);
+  color: var(--color-accent);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.level-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.monster-badge {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--color-destructive);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+/* Stats Progress Bars */
+.stat-row {
+  margin-bottom: 16px;
+}
+
+.stat-row:last-child {
+  margin-bottom: 0;
+}
+
+.stat-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.stat-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-values {
+  color: var(--color-text-main);
+  font-family: monospace;
+}
+
+.progress-bar-bg {
+  background-color: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--color-border);
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-bg.compact {
+  height: 8px;
+  border-radius: 4px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 8px;
+}
+
+.bg-red {
+  background-color: var(--color-destructive);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+}
+
+.bg-blue {
+  background-color: #3b82f6;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+.bg-yellow {
+  background-color: var(--color-accent);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.5);
+}
+
+.text-red {
+  color: var(--color-destructive);
+}
+
+.text-blue {
+  color: #3b82f6;
+}
+
+.text-yellow {
+  color: var(--color-accent);
+}
+
+.xp-raw-text {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  text-align: right;
+  margin-top: 4px;
+  font-family: monospace;
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.skill-item {
+  background-color: rgba(15, 23, 42, 0.4);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.skill-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.skill-lvl {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-accent);
+  font-family: monospace;
+}
+
+/* Auxiliary Stats */
+.aux-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+}
+
+.aux-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(15, 23, 42, 0.2);
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px dashed var(--color-border);
+}
+
+.aux-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.aux-value {
+  font-size: 13px;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+/* Controls */
+.controls-panel {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.reset-button-danger {
+  background-color: transparent;
+  color: var(--color-destructive);
+  border: 1px solid var(--color-destructive);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reset-button-danger:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+  transform: scale(0.98);
+}
+
+/* Combat Log Styles */
+.log-column {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.combat-log-panel {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 400px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.combat-log-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.combat-log-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-main);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.combat-log-title::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  animation: pulse-glow 1.5s infinite;
+}
+
+.combat-log-messages {
+  flex: 1;
+  padding: 16px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: monospace;
+  font-size: 13px;
+  background-color: rgba(15, 23, 42, 0.4);
+}
+
+.combat-log-entry {
+  line-height: 1.4;
+  padding: 2px 0;
+  word-break: break-word;
+}
+
+.combat-log-empty {
+  color: var(--color-text-muted);
+  text-align: center;
+  margin: auto;
+  font-style: italic;
+}
+
+/* Tibia Combat Log Colors */
+.color-yellow {
+  color: var(--color-accent); /* Dano infligido */
+}
+
+.color-red {
+  color: var(--color-destructive); /* Dano sofrido */
+}
+
+.color-green {
+  color: #22c55e; /* Cura, buffs e spells */
+}
+
+.color-white {
+  color: #f8fafc; /* Eventos gerais de sistema */
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+    box-shadow: 0 0 8px var(--color-accent);
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+}
+
+@keyframes pulse-border {
+  from {
+    border-color: rgba(239, 68, 68, 0.4);
+  }
+  to {
+    border-color: rgba(239, 68, 68, 1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
