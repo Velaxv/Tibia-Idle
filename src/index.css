@@ -1,0 +1,125 @@
+:root {
+  /* Design Tokens from UI-SPEC.md */
+  --color-bg: #0f172a;          /* slate-900 */
+  --color-card: #1e293b;        /* slate-800 */
+  --color-accent: #fbbf24;      /* yellow-400 */
+  --color-destructive: #ef4444; /* red-500 */
+  --color-text-main: #f8fafc;   /* slate-50 */
+  --color-text-muted: #94a3b8;  /* slate-400 */
+  --color-border: #334155;      /* slate-700 */
+
+  --font-display: 'Outfit', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Reset baseline styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--color-text-main);
+  margin-top: 0;
+}
+
+/* App structure */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Combat placeholder styles */
+.combat-placeholder-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  padding: 24px;
+}
+
+.placeholder-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 32px; /* xl */
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.placeholder-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 8px; /* sm */
+  color: var(--color-accent);
+}
+
+.placeholder-subtitle {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-bottom: 24px; /* lg */
+}
+
+.player-preview {
+  background-color: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 16px; /* md */
+  text-align: left;
+  margin-bottom: 24px; /* lg */
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* sm */
+}
+
+.player-preview p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-main);
+}
+
+.player-preview strong {
+  color: var(--color-accent);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+}
+
+.reset-button {
+  background-color: transparent;
+  color: var(--color-destructive);
+  border: 1px solid var(--color-destructive);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reset-button:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  transform: translateY(-1px);
+}
+
+.reset-button:active {
+  transform: translateY(0);
+}
