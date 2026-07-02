@@ -349,16 +349,19 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
           }
         }
       } else {
-        // Dead player — stop combat
-        if (updatedPlayer.hp <= 0) {
-          setIsRunning(false);
-          setCombatLog(prev => appendLogs(prev, [{
-            id: uuidv4(), timestamp: Date.now(),
-            message: '💀 You have died. Combat stopped.',
-            type: 'death',
-          }]));
-          addToast('💀 You died! Heal up and try again.', 'info');
-        }
+        // Update monster HP in state
+        setMonster(prev => ({ ...prev, hp: result.monsterHp }));
+      }
+
+      // Check player death unconditionally
+      if (updatedPlayer.hp <= 0) {
+        setIsRunning(false);
+        setCombatLog(prev => appendLogs(prev, [{
+          id: uuidv4(), timestamp: Date.now(),
+          message: '💀 You have died. Combat stopped.',
+          type: 'death',
+        }]));
+        addToast('💀 You died! Heal up and try again.', 'info');
       }
     }, TICK_MS);
 
