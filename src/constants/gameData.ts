@@ -90,6 +90,26 @@ export const MONSTERS: Record<string, Monster> = {
       { name: 'bug leg',      chance: 0.15, gold: 0, sellValue: 12, rarity: 'uncommon' },
     ],
   },
+  rotworm_liberty: {
+    id: 'rotworm_liberty', name: 'Rotworm', sprite: '🪱',
+    hp: 35, maxHp: 35, minDmg: 2, maxDmg: 6,
+    expReward: 15, respawnSec: 2, color: '#f59e0b', zoneId: 'rotworms_darashia',
+    lootTable: [
+      { name: 'gold coin',  chance: 1.0, gold: 5,  sellValue: 0, rarity: 'common'   },
+      { name: 'meat',       chance: 0.4, gold: 0,  sellValue: 8, rarity: 'common'   },
+      { name: 'worm gut',   chance: 0.1, gold: 0,  sellValue: 15, rarity: 'uncommon' },
+    ],
+  },
+  carrion_worm: {
+    id: 'carrion_worm', name: 'Carrion Worm', sprite: '🐛',
+    hp: 55, maxHp: 55, minDmg: 4, maxDmg: 10,
+    expReward: 25, respawnSec: 2, color: '#10b981', zoneId: 'rotworms_darashia',
+    lootTable: [
+      { name: 'gold coin',  chance: 1.0, gold: 8,  sellValue: 0, rarity: 'common'   },
+      { name: 'meat',       chance: 0.5, gold: 0,  sellValue: 8, rarity: 'common'   },
+      { name: 'carrion fang', chance: 0.15, gold: 0, sellValue: 25, rarity: 'uncommon' },
+    ],
+  },
 
   // ── Zone 2: Dark Forest ──────────────────────────────────────
   rotworm: {
@@ -207,6 +227,16 @@ export const ZONES: Record<string, Zone> = {
     color: '#a78bfa',
     bgGradient: 'radial-gradient(ellipse at top, rgba(139,92,246,0.12) 0%, transparent 60%)',
   },
+  rotworms_darashia: {
+    id: 'rotworms_darashia',
+    name: 'Rotworms Liberty Bay/Darashia',
+    levelReq: 1,
+    description: 'Classic underground caves filled with Rotworms. Excellent for levels 1 to 8.',
+    emoji: '🐛',
+    monsterIds: ['rotworm_liberty', 'carrion_worm'],
+    color: '#f59e0b',
+    bgGradient: 'radial-gradient(ellipse at top, rgba(245,158,11,0.12) 0%, transparent 60%)',
+  },
   forest: {
     id: 'forest',
     name: 'Dark Forest',
@@ -239,7 +269,7 @@ export const ZONES: Record<string, Zone> = {
   },
 };
 
-export const ZONE_ORDER = ['thais', 'forest', 'mines', 'fiery'];
+export const ZONE_ORDER = ['thais', 'rotworms_darashia', 'forest', 'mines', 'fiery'];
 
 export const INITIAL_MONSTER: Monster = { ...MONSTERS.rat };
 export const INITIAL_ZONE_ID = 'thais';
