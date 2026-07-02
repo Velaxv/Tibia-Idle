@@ -113,9 +113,10 @@ export function resolveCombatTick(
 ): CombatResult {
   const entries: CombatLogEntry[] = [];
   let {
-    hp: playerHp, mana: playerMana, gold, exp, expToNext, level,
-    skills, soulPoints, activeMantraId, mantraTicksRemaining, spellCooldowns
+    hp: playerHp, maxHp: baseMaxHp, mana: playerMana, maxMana: baseMaxMana, gold, exp, expToNext, level,
+    soulPoints, activeMantraId, mantraTicksRemaining, spellCooldowns
   } = player;
+  const skills = { ...player.skills };
   
   let monsterHp = monster.hp;
   let monsterDied = false;
@@ -276,8 +277,8 @@ export function resolveCombatTick(
       
       // Apply level up stats
       const levelStats = vocation.levelUpStats;
-      player.maxHp += levelStats.hp;
-      player.maxMana += levelStats.mana;
+      baseMaxHp += levelStats.hp;
+      baseMaxMana += levelStats.mana;
       playerHp += levelStats.hp; // heal the gained amount
       playerMana += levelStats.mana;
       
@@ -327,8 +328,8 @@ export function resolveCombatTick(
   }
 
   // ── 4. Regeneration & Healing ────────────────────────────────
-  const maxHp = player.maxHp + (eqBonus.maxHp ?? 0);
-  const maxMana = player.maxMana + (eqBonus.maxMana ?? 0);
+  const maxHp = baseMaxHp + (eqBonus.maxHp ?? 0);
+  const maxMana = baseMaxMana + (eqBonus.maxMana ?? 0);
 
   // Passive regen
   playerHp = Math.min(maxHp, playerHp + HP_REGEN_PER_TICK + (mBonuses.hpRegenBonus ?? 0));
@@ -396,7 +397,7 @@ export function resolveCombatTick(
   }
 
   const playerDelta: Partial<Player> = {
-    hp: playerHp, mana: playerMana, gold, exp, expToNext, level,
+    hp: playerHp, maxHp: baseMaxHp, mana: playerMana, maxMana: baseMaxMana, gold, exp, expToNext, level,
     skills, soulPoints, activeMantraId, mantraTicksRemaining,
     spellCooldowns: newCooldowns
   };
