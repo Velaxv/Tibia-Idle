@@ -44,13 +44,14 @@ interface Props {
   prestige: PrestigeState;
   onSellLoot: () => void;
   onOpenAchievements: () => void;
+  onOpenBestiary: () => void;
   onOpenPrestige: () => void;
 }
 
 const RightPanel: React.FC<Props> = ({
   player, totalKills, doubleHits, lootHistory, sessionTime,
   totalGoldEarned, achievements, prestige,
-  onSellLoot, onOpenAchievements, onOpenPrestige,
+  onSellLoot, onOpenAchievements, onOpenBestiary, onOpenPrestige,
 }) => {
   const kph = sessionTime > 0 ? Math.round((totalKills / sessionTime) * 3600) : 0;
   const goldPerHour = sessionTime > 0 ? Math.round((totalGoldEarned / sessionTime) * 3600) : 0;
@@ -169,6 +170,19 @@ const RightPanel: React.FC<Props> = ({
             width: `${achievements.length > 0 ? (unlockedAch / achievements.length) * 100 : 0}%`,
             transition: 'width 0.5s ease',
           }} />
+        </div>
+      </div>
+
+      {/* Bestiary */}
+      <div className="side-card glass-card">
+        <div className="side-card-title"><span className="side-card-title-icon">📖</span>Bestiary</div>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+            Track kills & unlock charms
+          </div>
+          <button className="ach-open-btn" onClick={onOpenBestiary} id="btn-open-bestiary">
+            View →
+          </button>
         </div>
       </div>
 

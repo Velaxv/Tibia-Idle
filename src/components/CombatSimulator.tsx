@@ -29,6 +29,7 @@ import CombatArena   from './CombatArena';
 import RightPanel    from './RightPanel';
 import ShopPanel     from './ShopPanel';
 import AchievementsPanel from './AchievementsPanel';
+import BestiaryPanel from './BestiaryPanel';
 import PrestigeModal from './PrestigeModal';
 import ToastContainer from './ToastContainer';
 
@@ -68,6 +69,7 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
   // ── UI modals ────────────────────────────────────────────────
   const [showShop,         setShowShop]         = useState(false);
   const [showAchievements, setShowAchievements] = useState(false);
+  const [showBestiary,     setShowBestiary]     = useState(false);
   const [showPrestige,     setShowPrestige]     = useState(false);
   const [saveToast,        setSaveToast]        = useState('');
 
@@ -529,6 +531,7 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
           prestige={prestige}
           onSellLoot={handleSellAll}
           onOpenAchievements={() => setShowAchievements(true)}
+          onOpenBestiary={() => setShowBestiary(true)}
           onOpenPrestige={() => setShowPrestige(true)}
         />
       </div>
@@ -545,6 +548,13 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
         <AchievementsPanel
           achievements={achievements}
           onClose={() => setShowAchievements(false)}
+        />
+      )}
+      {showBestiary && (
+        <BestiaryPanel
+          bestiary={bestiary}
+          onUpdateBestiary={setBestiary}
+          onClose={() => setShowBestiary(false)}
         />
       )}
       {showPrestige && (
