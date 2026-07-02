@@ -48,8 +48,8 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
   const [isRunning, setIsRunning] = useState(true);
 
   // ── Zone / monster selection ─────────────────────────────────
-  const [currentZoneId,    setCurrentZoneId]    = useState('thais');
-  const [currentMonsterId, setCurrentMonsterId] = useState('rat');
+  const [currentZoneId,    setCurrentZoneId]    = useState('rotworms_darashia');
+  const [currentMonsterId, setCurrentMonsterId] = useState('rotworm_liberty');
 
   // ── Stats tracking ───────────────────────────────────────────
   const [totalKills,      setTotalKills]      = useState(0);
@@ -120,8 +120,8 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
     setLootHistory(save.lootHistory || []);
     setSessionTime(save.sessionTime || 0);
     setTotalGoldEarned(save.totalGoldEarned || 0);
-    setCurrentZoneId(save.currentZoneId || 'thais');
-    setCurrentMonsterId(save.currentMonsterId || 'rat');
+    setCurrentZoneId(save.currentZoneId || 'rotworms_darashia');
+    setCurrentMonsterId(save.currentMonsterId || 'rotworm_liberty');
     setPrestige(save.prestige || INITIAL_PRESTIGE_STATE);
     setBestiary(save.bestiary || buildInitialBestiary());
     
@@ -129,7 +129,7 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
       setAchievements(save.achievements);
     }
 
-    const savedMonster = MONSTERS[save.currentMonsterId || 'rat'];
+    const savedMonster = MONSTERS[save.currentMonsterId || 'rotworm_liberty'];
     if (savedMonster) setMonster({ ...savedMonster });
 
     addToast('💾 Save loaded!', 'info');
@@ -413,9 +413,9 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
 
     setPrestige(newPrestige);
     setPlayer(resetPlayer);
-    setCurrentZoneId('thais');
-    setCurrentMonsterId('rat');
-    spawnMonster('rat');
+    setCurrentZoneId('rotworms_darashia');
+    setCurrentMonsterId('rotworm_liberty');
+    spawnMonster('rotworm_liberty');
     setIsRunning(false);
     setShowPrestige(false);
     addToast(`♾️ Prestige #${newPrestige.count}! You gained 1 Prestige Point.`, 'prestige');

@@ -59,37 +59,6 @@ export const INITIAL_PLAYER: Player = {
 
 // ── Monsters ──────────────────────────────────────────────────
 export const MONSTERS: Record<string, Monster> = {
-  // ── Zone 1: Thais Outskirts ─────────────────────────────────
-  rat: {
-    id: 'rat', name: 'Rat', sprite: '🐀',
-    hp: 20, maxHp: 20, minDmg: 1, maxDmg: 4,
-    expReward: 5, respawnSec: 2, color: '#a78bfa', zoneId: 'thais',
-    lootTable: [
-      { name: 'gold coin',  chance: 1.0, gold: 2,  sellValue: 0, rarity: 'common'   },
-      { name: 'cheese',     chance: 0.3, gold: 0,  sellValue: 2, rarity: 'common'   },
-      { name: 'rat tail',   chance: 0.1, gold: 0,  sellValue: 5, rarity: 'uncommon' },
-    ],
-  },
-  cave_rat: {
-    id: 'cave_rat', name: 'Cave Rat', sprite: '🐭',
-    hp: 35, maxHp: 35, minDmg: 3, maxDmg: 7,
-    expReward: 10, respawnSec: 2, color: '#f59e0b', zoneId: 'thais',
-    lootTable: [
-      { name: 'gold coin',   chance: 1.0, gold: 4,  sellValue: 0, rarity: 'common'   },
-      { name: 'rat fur',     chance: 0.5, gold: 0,  sellValue: 3, rarity: 'common'   },
-      { name: 'small tooth', chance: 0.2, gold: 0,  sellValue: 8, rarity: 'uncommon' },
-    ],
-  },
-  bug: {
-    id: 'bug', name: 'Bug', sprite: '🪲',
-    hp: 29, maxHp: 29, minDmg: 2, maxDmg: 6,
-    expReward: 17, respawnSec: 2, color: '#84cc16', zoneId: 'thais',
-    lootTable: [
-      { name: 'gold coin',    chance: 0.8, gold: 2,  sellValue: 0, rarity: 'common'   },
-      { name: 'chitin',       chance: 0.4, gold: 0,  sellValue: 5, rarity: 'common'   },
-      { name: 'bug leg',      chance: 0.15, gold: 0, sellValue: 12, rarity: 'uncommon' },
-    ],
-  },
   rotworm_liberty: {
     id: 'rotworm_liberty', name: 'Rotworm', sprite: '/sprites/rotworm_liberty.gif',
     hp: 35, maxHp: 35, minDmg: 2, maxDmg: 6,
@@ -217,19 +186,9 @@ export const MONSTERS: Record<string, Monster> = {
 
 // ── Zones ─────────────────────────────────────────────────────
 export const ZONES: Record<string, Zone> = {
-  thais: {
-    id: 'thais',
-    name: 'Thais Outskirts',
-    levelReq: 1,
-    description: 'Rodent-infested outskirts near Thais. Good for beginners.',
-    emoji: '🏘️',
-    monsterIds: ['rat', 'cave_rat', 'bug'],
-    color: '#a78bfa',
-    bgGradient: 'radial-gradient(ellipse at top, rgba(139,92,246,0.12) 0%, transparent 60%)',
-  },
   rotworms_darashia: {
     id: 'rotworms_darashia',
-    name: 'Rotworms Liberty Bay/Darashia',
+    name: 'Rotworm',
     levelReq: 1,
     description: 'Classic underground caves filled with Rotworms. Excellent for levels 1 to 8.',
     emoji: '🐛',
@@ -270,7 +229,7 @@ export const ZONES: Record<string, Zone> = {
   },
 };
 
-export const ZONE_ORDER = ['thais', 'rotworms_darashia', 'forest', 'mines', 'fiery'];
+export const ZONE_ORDER = ['rotworms_darashia', 'forest', 'mines', 'fiery'];
 
-export const INITIAL_MONSTER: Monster = { ...MONSTERS.rat };
-export const INITIAL_ZONE_ID = 'thais';
+export const INITIAL_MONSTER: Monster = { ...MONSTERS.rotworm_liberty };
+export const INITIAL_ZONE_ID = 'rotworms_darashia';
