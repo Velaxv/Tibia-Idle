@@ -36,7 +36,13 @@ const VocationSelectionModal: React.FC<VocationSelectionModalProps> = ({ playerN
                 }}
               >
                 <div style={styles.cardHeader}>
-                  <span style={{ fontSize: '1.5rem' }}>{def.emoji}</span>
+                  <span style={{ fontSize: '1.5rem', display: 'inline-flex', width: '24px', height: '24px', alignItems: 'center', justifyContent: 'center' }}>
+                    {def.emoji.includes('.') || def.emoji.startsWith('/') ? (
+                      <img src={def.emoji} alt={voc} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                    ) : (
+                      def.emoji
+                    )}
+                  </span>
                   <span style={{ color: '#fff', fontWeight: 'bold' }}>{voc}</span>
                 </div>
                 <div style={{ color: def.color, fontSize: '0.8rem', fontWeight: 600 }}>{def.tagline}</div>

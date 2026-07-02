@@ -5,6 +5,7 @@ import React from 'react';
 import type { Player } from '../types/game';
 import { SHOP_ITEMS_BY_ID } from '../constants/shopData';
 import { getEquipmentBonuses } from '../engine/combat';
+import { VOCATIONS_CONFIG } from '../constants/vocationsData';
 import '../styles/PlayerPanel.css';
 
 interface Props {
@@ -28,13 +29,29 @@ const SLOT_ICONS: Record<string, string> = {
 const PlayerPanel: React.FC<Props> = ({ player, onOpenShop }) => {
   const expPct = ((player.exp / player.expToNext) * 100).toFixed(1);
   const eqBonus = getEquipmentBonuses(player);
+  const vocDef = VOCATIONS_CONFIG[player.vocation];
 
   return (
     <div className="player-panel glass-card">
-      <div className="vocation-badge">🥋 {player.vocation}</div>
+      <div className="vocation-badge" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+        <span style={{ display: 'inline-flex', width: '16px', height: '16px', alignItems: 'center', justifyContent: 'center' }}>
+          {vocDef && (vocDef.emoji.includes('.') || vocDef.emoji.startsWith('/')) ? (
+            <img src={vocDef.emoji} alt={player.vocation} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+          ) : (
+            vocDef?.emoji || '🥋'
+          )}
+        </span>
+        {player.vocation}
+      </div>
 
       <div className="char-header">
-        <div className="char-avatar">🧘</div>
+        <div className="char-avatar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          {vocDef && (vocDef.emoji.includes('.') || vocDef.emoji.startsWith('/')) ? (
+            <img src={vocDef.emoji} alt={player.vocation} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+          ) : (
+            vocDef?.emoji || '🧘'
+          )}
+        </div>
         <div className="char-info">
           <div className="char-name">{player.name}</div>
           <div className="char-level">Level <span>{player.level}</span></div>
