@@ -168,6 +168,15 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Save on tab close
+  useEffect(() => {
+    const handleBeforeUnload = () => {
+      doSave();
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, []);
+
   function doSave() {
     saveGame({
       player: playerRef.current,
@@ -371,6 +380,7 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
     if (!item) return;
 
     setPlayer(prev => {
+      if (prev.level < item.levelReq) return prev;
       if (prev.gold < item.price) return prev;
       const newEquip = { ...prev.equipment, [slot]: itemId };
       const newEqBonus = getEquipmentBonuses({ ...prev, equipment: newEquip });

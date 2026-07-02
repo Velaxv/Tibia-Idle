@@ -5,7 +5,7 @@ import React from 'react';
 import type { Player } from '../types/game';
 import { SHOP_ITEMS_BY_ID } from '../constants/shopData';
 import { getEquipmentBonuses } from '../engine/combat';
-import { VOCATIONS_CONFIG } from '../constants/vocationsData';
+import { VOCATIONS_CONFIG, getPlayerPrimarySkillKey } from '../constants/vocationsData';
 import '../styles/PlayerPanel.css';
 
 interface Props {
@@ -31,7 +31,7 @@ const PlayerPanel: React.FC<Props> = ({ player, onOpenShop }) => {
   const eqBonus = getEquipmentBonuses(player);
   const vocDef = VOCATIONS_CONFIG[player.vocation];
 
-  const primarySkillKey = vocDef?.primarySkillKey || 'fist';
+  const primarySkillKey = getPlayerPrimarySkillKey(player);
   const primarySkillVal = player.skills[primarySkillKey as keyof typeof player.skills] as number;
   const skillBonus = Math.floor(primarySkillVal / 5);
   const minDmg = player.baseMinDmg + skillBonus + (eqBonus.minDmg ?? 0);

@@ -9,6 +9,22 @@ import { expToNextLevel } from './gameData';
 
 const BASE_EQUIP: Equipment = { weapon: null, shield: null, armor: null, helmet: null, boots: null, amulet: null };
 
+export function getKnightSkillKey(weaponId: string | null): 'sword' | 'axe' | 'club' {
+  if (!weaponId) return 'sword';
+  if (weaponId.includes('sword')) return 'sword';
+  if (weaponId.includes('axe')) return 'axe';
+  if (weaponId.includes('club')) return 'club';
+  return 'sword';
+}
+
+export function getPlayerPrimarySkillKey(player: { vocation: Vocation; equipment: { weapon: string | null } }): string {
+  if (player.vocation === 'Knight') {
+    return getKnightSkillKey(player.equipment.weapon);
+  }
+  const config = VOCATIONS_CONFIG[player.vocation];
+  return config?.primarySkillKey || 'fist';
+}
+
 function makePlayer(overrides: Partial<Player>): Omit<Player, 'name' | 'vocation'> {
   return {
     level: 1, exp: 0, expToNext: expToNextLevel(1),

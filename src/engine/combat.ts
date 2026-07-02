@@ -8,7 +8,7 @@ import type { Player, Monster, CombatLogEntry } from '../types/game';
 import type { PrestigeMultipliers } from '../types/prestige';
 import type { BestiaryEntry } from '../types/bestiary';
 import { SHOP_ITEMS_BY_ID } from '../constants/shopData';
-import { VOCATIONS_CONFIG } from '../constants/vocationsData';
+import { VOCATIONS_CONFIG, getPlayerPrimarySkillKey } from '../constants/vocationsData';
 import { MANTRA_DEFS_BY_ID } from '../constants/mantrasData';
 import { CHARM_DEFS_BY_ID } from '../constants/bestiaryData';
 import { SPELLS_BY_ID } from '../constants/spellsData';
@@ -70,8 +70,8 @@ function advanceSkill(
 
 // ── Damage formula ───────────────────────────────────────────
 function calculatePlayerDamage(player: Player, eqBonus: EquipmentBonus, mantraDmgMult: number, charmDmgMult: number, isSpecial: boolean): number {
-  const vocation = VOCATIONS_CONFIG[player.vocation];
-  const primarySkillVal = player.skills[vocation.primarySkillKey as keyof typeof player.skills] as number;
+  const primarySkillKey = getPlayerPrimarySkillKey(player);
+  const primarySkillVal = player.skills[primarySkillKey as keyof typeof player.skills] as number;
   
   const skillBonus = Math.floor(primarySkillVal / 5);
   const min = player.baseMinDmg + skillBonus + (eqBonus.minDmg ?? 0);
@@ -213,13 +213,18 @@ export function resolveCombatTick(
     }
 
     // Advance primary skill
+    const primarySkillKey = getPlayerPrimarySkillKey(player);
+    const primarySkillLabel = player.vocation === 'Knight'
+      ? (primarySkillKey === 'sword' ? 'Sword Fighting' : primarySkillKey === 'axe' ? 'Axe Fighting' : 'Club Fighting')
+      : vocation.primarySkillLabel;
+
     const progSpeed = player.vocation === 'Knight' ? FIST_PROGRESS_PER_HIT * 1.5 : FIST_PROGRESS_PER_HIT;
-    const [ns, nsp, sLvl] = advanceSkill(skills[vocation.primarySkillKey as keyof typeof skills] as number, skills[`${vocation.primarySkillKey}Progress` as keyof typeof skills] as number, progSpeed);
+    const [ns, nsp, sLvl] = advanceSkill(skills[primarySkillKey as keyof typeof skills] as number, skills[`${primarySkillKey}Progress` as keyof typeof skills] as number, progSpeed);
     
-    (skills as any)[vocation.primarySkillKey] = ns;
-    (skills as any)[`${vocation.primarySkillKey}Progress`] = nsp;
+    (skills as any)[primarySkillKey] = ns;
+    (skills as any)[`${primarySkillKey}Progress`] = nsp;
     
-    if (sLvl) entries.push(logEntry(`🔔 Your ${vocation.primarySkillLabel} advanced to level ${ns}!`, 'skill-up'));
+    if (sLvl) entries.push(logEntry(`🔔 Your ${primarySkillLabel} advanced to level ${ns}!`, 'skill-up'));
   }
 
   // Charm Leech
