@@ -310,7 +310,12 @@ export function resolveCombatTick(
   if (monsterHp <= 0) {
     monsterDied = true;
     
-    const expBase = monster.expReward * (mBonuses.expMultiplier ?? 1.0) * charmExpMult * prestige.expMultiplier;
+    let plushieExpBonus = 1.0;
+    if (player.equipment.amulet === 'grizzly_plushie') {
+      plushieExpBonus = 1.10;
+    }
+
+    const expBase = monster.expReward * (mBonuses.expMultiplier ?? 1.0) * charmExpMult * prestige.expMultiplier * plushieExpBonus;
     const expGain = Math.round(expBase);
     exp += expGain;
     

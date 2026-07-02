@@ -86,6 +86,11 @@ export interface Player {
     helmet: { type: 'vampirism' | 'void' | 'strike' | 'protection'; ticksRemaining: number } | null;
     shield: { type: 'vampirism' | 'void' | 'strike' | 'protection'; ticksRemaining: number } | null;
   };
+  // Hunt Tasks (Etapa 5 - Grizzly Adams Tasks)
+  activeTaskId: string | null;
+  taskKills: number;
+  taskPoints: number;
+  completedTasks: Record<string, number>;
 }
 
 // ── Loot ────────────────────────────────────────────────────

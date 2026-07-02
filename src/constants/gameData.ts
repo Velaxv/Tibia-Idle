@@ -62,6 +62,10 @@ export const INITIAL_PLAYER: Player = {
   runeCooldown: 0,
   materials: {},
   imbuements: { weapon: null, armor: null, helmet: null, shield: null },
+  activeTaskId: null,
+  taskKills: 0,
+  taskPoints: 0,
+  completedTasks: {},
 };
 
 // ── Monsters ──────────────────────────────────────────────────

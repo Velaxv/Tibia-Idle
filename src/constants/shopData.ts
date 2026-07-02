@@ -161,6 +161,28 @@ export const SHOP_ITEMS: ShopItem[] = [
     bonus: { maxMana: 100, manaRegen: 4, maxHp: 50, defense: 3 },
     description: 'Holy enchantment. +100 Mana, +4 regen, +50 HP, -3 dmg.',
   },
+  // ── Task Rewards (Grizzly Adams Shop) ──
+  {
+    id: 'demon_shield', name: 'Demon Shield', slot: 'shield',
+    price: 9999, levelReq: 25, tier: 3, emoji: '🛡️',
+    bonus: { defense: 18, maxHp: 40 },
+    description: 'A legendary crimson shield. +18 def, +40 Max HP.',
+    taskReward: true,
+  },
+  {
+    id: 'stone_skin_amulet', name: 'Stone Skin Amulet', slot: 'amulet',
+    price: 9999, levelReq: 15, tier: 3, emoji: '🗿',
+    bonus: { defense: 10, maxHp: 80 },
+    description: 'Ancient protective carvings. +10 def, +80 Max HP.',
+    taskReward: true,
+  },
+  {
+    id: 'grizzly_plushie', name: 'Grizzly Plushie', slot: 'amulet',
+    price: 9999, levelReq: 10, tier: 3, emoji: '🧸',
+    bonus: { maxHp: 30, maxMana: 30 },
+    description: 'A soft plush toy of Grizzly Adams. Grants +10% EXP gain.',
+    taskReward: true,
+  }
 ];
 
 export const SHOP_ITEMS_BY_ID: Record<string, ShopItem> =

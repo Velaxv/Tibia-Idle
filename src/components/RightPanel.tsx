@@ -47,12 +47,13 @@ interface Props {
   onOpenBestiary: () => void;
   onOpenPrestige: () => void;
   onOpenForge: () => void;
+  onOpenTasks: () => void;
 }
 
 const RightPanel: React.FC<Props> = ({
   player, totalKills, doubleHits, lootHistory, sessionTime,
   totalGoldEarned, achievements, prestige,
-  onSellLoot, onOpenAchievements, onOpenBestiary, onOpenPrestige, onOpenForge,
+  onSellLoot, onOpenAchievements, onOpenBestiary, onOpenPrestige, onOpenForge, onOpenTasks,
 }) => {
   const kph = sessionTime > 0 ? Math.round((totalKills / sessionTime) * 3600) : 0;
   const goldPerHour = sessionTime > 0 ? Math.round((totalGoldEarned / sessionTime) * 3600) : 0;
@@ -196,6 +197,21 @@ const RightPanel: React.FC<Props> = ({
           </div>
           <button className="ach-open-btn" onClick={onOpenForge} id="btn-open-forge">
             Forge →
+          </button>
+        </div>
+      </div>
+
+      {/* Hunt Tasks */}
+      <div className="side-card glass-card">
+        <div className="side-card-title">
+          <span className="side-card-title-icon">📋</span>Hunt Tasks
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+            {player.activeTaskId ? `Active task: ${player.taskKills} kills` : 'Accept Grizzly Adams tasks'}
+          </div>
+          <button className="ach-open-btn" onClick={onOpenTasks} id="btn-open-tasks">
+            Tasks →
           </button>
         </div>
       </div>

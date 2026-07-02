@@ -26,9 +26,10 @@ const ShopPanel: React.FC<Props> = ({ player, onClose, onBuy, onBuySupply }) => 
   const [shopMode, setShopMode] = useState<'equipment' | 'supplies'>('equipment');
   const [activeSlot, setActiveSlot] = useState<EquipmentSlot | 'all'>('all');
 
-  const filtered = activeSlot === 'all'
+  const filtered = (activeSlot === 'all'
     ? SHOP_ITEMS
-    : SHOP_ITEMS.filter(i => i.slot === activeSlot);
+    : SHOP_ITEMS.filter(i => i.slot === activeSlot)
+  ).filter(i => !(i as any).taskReward);
 
   const isEquipped  = (id: string) => Object.values(player.equipment).includes(id);
   const canAfford   = (price: number) => player.gold >= price;

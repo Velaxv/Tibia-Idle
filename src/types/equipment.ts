@@ -23,4 +23,5 @@ export interface ShopItem {
   emoji: string;
   levelReq: number;
   tier: 1 | 2 | 3; // visual rarity
+  taskReward?: boolean;
 }

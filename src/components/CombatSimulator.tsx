@@ -13,9 +13,10 @@ import type { BestiaryEntry } from '../types/bestiary';
 import type { FloatEvent } from './FloatingNumbers';
 
 import {
-  INITIAL_PLAYER, INITIAL_MONSTER, MONSTERS, ZONES,
+  INITIAL_PLAYER, INITIAL_MONSTER, MONSTERS, ZONES, expToNextLevel
 } from '../constants/gameData';
 import { SHOP_ITEMS_BY_ID, SUPPLY_ITEMS_BY_ID, MATERIAL_ITEMS } from '../constants/shopData';
+import { VOCATIONS_CONFIG } from '../constants/vocationsData';
 import { INITIAL_PRESTIGE_STATE, computePrestigeMultipliers } from '../engine/prestige';
 import { resolveCombatTick, appendLogs, getEquipmentBonuses } from '../engine/combat';
 import { buildInitialAchievements, checkAchievements } from '../engine/achievements';
@@ -24,6 +25,7 @@ import { saveGame, loadGame, resetGame } from '../hooks/useSaveLoad';
 import { useToasts } from '../hooks/useToasts';
 import { MANTRA_DEFS_BY_ID } from '../constants/mantrasData';
 import { RUNES_BY_ID } from '../constants/runesData';
+import { HUNT_TASKS_BY_ID, TASK_SHOP_ITEMS_BY_ID } from '../constants/tasksData';
 
 import PlayerPanel   from './PlayerPanel';
 import CombatArena   from './CombatArena';
@@ -33,6 +35,7 @@ import AchievementsPanel from './AchievementsPanel';
 import BestiaryPanel from './BestiaryPanel';
 import PrestigeModal from './PrestigeModal';
 import ForgePanel from './ForgePanel';
+import TasksPanel from './TasksPanel';
 import ToastContainer from './ToastContainer';
 
 import '../styles/CombatSimulator.css';
@@ -74,6 +77,7 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
   const [showBestiary,     setShowBestiary]     = useState(false);
   const [showPrestige,     setShowPrestige]     = useState(false);
   const [showForge,        setShowForge]        = useState(false);
+  const [showTasks,        setShowTasks]        = useState(false);
   const [saveToast,        setSaveToast]        = useState('');
 
   // ── Floating numbers ─────────────────────────────────────────
@@ -277,17 +281,38 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
 
       // Automatically stash creature products
       const updatedMaterials = { ...p.materials };
+      let nextTaskKills = p.taskKills;
+
       if (result.monsterDied) {
+        // Materials stashing
         result.lootItems.forEach(item => {
           const lowerName = item.name.toLowerCase();
           if (lowerName in MATERIAL_ITEMS) {
             updatedMaterials[lowerName] = (updatedMaterials[lowerName] ?? 0) + 1;
           }
         });
+
+        // Hunt Task progress
+        if (p.activeTaskId) {
+          const task = HUNT_TASKS_BY_ID[p.activeTaskId];
+          if (task && (m.id.includes(task.monsterId) || m.name.toLowerCase().includes(task.monsterId))) {
+            if (p.taskKills < task.killsRequired) {
+              nextTaskKills = p.taskKills + 1;
+              if (nextTaskKills === task.killsRequired) {
+                addToast(`📋 Task completed: ${task.name}! Claim your reward in the Hunt Tasks panel.`, 'achievement');
+              }
+            }
+          }
+        }
       }
 
       // Apply player delta
-      const updatedPlayer: Player = { ...p, ...result.playerDelta, materials: updatedMaterials };
+      const updatedPlayer: Player = { 
+        ...p, 
+        ...result.playerDelta, 
+        materials: updatedMaterials,
+        taskKills: nextTaskKills
+      };
 
       // Check level-up toasts
       if (updatedPlayer.level > p.level) {
@@ -560,6 +585,103 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
     });
   }, [addToast]);
 
+  // ── Hunt Tasks: Accept Task (Etapa 5 - Grizzly Adams) ──────────
+  const handleAcceptTask = useCallback((taskId: string) => {
+    const task = HUNT_TASKS_BY_ID[taskId];
+    if (!task) return;
+    setPlayer(prev => ({
+      ...prev,
+      activeTaskId: taskId,
+      taskKills: 0
+    }));
+    addToast(`📋 Task accepted: Hunt ${task.killsRequired} ${task.name.split(' ')[0]}s!`, 'info');
+  }, [addToast]);
+
+  // ── Hunt Tasks: Cancel Task (Etapa 5 - Grizzly Adams) ──────────
+  const handleCancelTask = useCallback(() => {
+    setPlayer(prev => ({
+      ...prev,
+      activeTaskId: null,
+      taskKills: 0
+    }));
+    addToast(`📋 Active task cancelled.`, 'info');
+  }, [addToast]);
+
+  // ── Hunt Tasks: Claim Reward (Etapa 5 - Grizzly Adams) ──────────
+  const handleClaimTaskReward = useCallback(() => {
+    setPlayer(prev => {
+      if (!prev.activeTaskId) return prev;
+      const task = HUNT_TASKS_BY_ID[prev.activeTaskId];
+      if (!task || prev.taskKills < task.killsRequired) return prev;
+
+      const nextCompleted = { ...prev.completedTasks };
+      nextCompleted[task.id] = (nextCompleted[task.id] ?? 0) + 1;
+
+      addToast(`🏆 Reward Claimed: +${task.expReward} EXP, +${task.goldReward}g, +${task.pointsReward} TP!`, 'achievement');
+
+      let exp = prev.exp + task.expReward;
+      let level = prev.level;
+      let expToNext = prev.expToNext;
+      let maxHp = prev.maxHp;
+      let maxMana = prev.maxMana;
+      let hp = prev.hp;
+      let mana = prev.mana;
+
+      const vocDef = VOCATIONS_CONFIG[prev.vocation];
+      if (vocDef) {
+        const levelStats = vocDef.levelUpStats;
+        while (exp >= expToNext) {
+          exp -= expToNext;
+          level++;
+          expToNext = expToNextLevel(level);
+          maxHp += levelStats.hp;
+          maxMana += levelStats.mana;
+          hp += levelStats.hp;
+          mana += levelStats.mana;
+        }
+      }
+
+      return {
+        ...prev,
+        exp,
+        level,
+        expToNext,
+        maxHp,
+        maxMana,
+        hp,
+        mana,
+        gold: prev.gold + task.goldReward,
+        taskPoints: prev.taskPoints + task.pointsReward,
+        activeTaskId: null,
+        taskKills: 0,
+        completedTasks: nextCompleted
+      };
+    });
+  }, [addToast]);
+
+  // ── Hunt Tasks: Buy Shop Item (Etapa 5 - Grizzly Adams) ─────────
+  const handleBuyTaskShopItem = useCallback((itemId: string) => {
+    const item = TASK_SHOP_ITEMS_BY_ID[itemId];
+    if (!item) return;
+
+    setPlayer(prev => {
+      if (prev.taskPoints < item.cost) {
+        addToast(`⚠️ Not enough Task Points! (Need ${item.cost} TP)`, 'warning');
+        return prev;
+      }
+
+      addToast(`🛒 Purchased and equipped ${item.name}!`, 'info');
+      return {
+        ...prev,
+        taskPoints: prev.taskPoints - item.cost,
+        equipment: {
+          ...prev.equipment,
+          [item.slot]: itemId
+        }
+      };
+    });
+  }, [addToast]);
+
   // ── Prestige ─────────────────────────────────────────────────
   const handlePrestige = useCallback(() => {
     const newPrestige: PrestigeState = {
@@ -668,6 +790,7 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
           onOpenBestiary={() => setShowBestiary(true)}
           onOpenPrestige={() => setShowPrestige(true)}
           onOpenForge={() => setShowForge(true)}
+          onOpenTasks={() => setShowTasks(true)}
         />
       </div>
 
@@ -708,6 +831,16 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
           onClose={() => setShowForge(false)}
           onSellMaterial={handleSellMaterial}
           onApplyImbuement={handleApplyImbuement}
+        />
+      )}
+      {showTasks && (
+        <TasksPanel
+          player={player}
+          onClose={() => setShowTasks(false)}
+          onAcceptTask={handleAcceptTask}
+          onCancelTask={handleCancelTask}
+          onClaimReward={handleClaimTaskReward}
+          onBuyShopItem={handleBuyTaskShopItem}
         />
       )}
 

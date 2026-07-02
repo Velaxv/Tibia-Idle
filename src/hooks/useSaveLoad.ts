@@ -103,6 +103,18 @@ export function loadGame(): { save: SaveData | null, offlineReport: any } {
       if (save.player.imbuements === undefined) {
         save.player.imbuements = { weapon: null, armor: null, helmet: null, shield: null };
       }
+      if (save.player.activeTaskId === undefined) {
+        save.player.activeTaskId = null;
+      }
+      if (save.player.taskKills === undefined) {
+        save.player.taskKills = 0;
+      }
+      if (save.player.taskPoints === undefined) {
+        save.player.taskPoints = 0;
+      }
+      if (save.player.completedTasks === undefined) {
+        save.player.completedTasks = {};
+      }
       if (!save.player.vocation) {
         save.player.vocation = 'Monk';
       }
