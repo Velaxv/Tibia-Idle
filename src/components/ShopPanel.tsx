@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { Player } from '../types/game';
 import type { EquipmentSlot } from '../types/equipment';
 import { SHOP_ITEMS, SUPPLY_ITEMS } from '../constants/shopData';
+import { BLESSINGS_DATA, getBlessingCost } from '../constants/blessingsData';
 import { getEquipmentBonuses } from '../engine/combat';
 import '../styles/ShopPanel.css';
 
@@ -20,10 +21,12 @@ interface Props {
   onClose: () => void;
   onBuy: (itemId: string, slot: EquipmentSlot) => void;
   onBuySupply: (supplyId: string, quantity: number) => void;
+  onBuyBlessing: (blessingId: number) => void;
+  onBuyAllBlessings: () => void;
 }
 
-const ShopPanel: React.FC<Props> = ({ player, onClose, onBuy, onBuySupply }) => {
-  const [shopMode, setShopMode] = useState<'equipment' | 'supplies'>('equipment');
+const ShopPanel: React.FC<Props> = ({ player, onClose, onBuy, onBuySupply, onBuyBlessing, onBuyAllBlessings }) => {
+  const [shopMode, setShopMode] = useState<'equipment' | 'supplies' | 'blessings'>('equipment');
   const [activeSlot, setActiveSlot] = useState<EquipmentSlot | 'all'>('all');
 
   const filtered = (activeSlot === 'all'
@@ -87,6 +90,22 @@ const ShopPanel: React.FC<Props> = ({ player, onClose, onBuy, onBuySupply }) => 
             }}
           >
             🧪 Supplies
+          </button>
+          <button
+            className={`mode-tab ${shopMode === 'blessings' ? 'active' : ''}`}
+            onClick={() => setShopMode('blessings')}
+            style={{
+              padding: '6px 14px',
+              borderRadius: '6px',
+              border: '1px solid var(--border-dim)',
+              background: shopMode === 'blessings' ? 'rgba(99,102,241,0.2)' : 'transparent',
+              color: shopMode === 'blessings' ? 'var(--indigo-400)' : 'var(--text-secondary)',
+              cursor: 'pointer',
+              fontWeight: 600,
+              fontSize: '12px'
+            }}
+          >
+            ✨ Blessings
           </button>
         </div>
 
@@ -161,7 +180,7 @@ const ShopPanel: React.FC<Props> = ({ player, onClose, onBuy, onBuySupply }) => 
               })}
             </div>
           </>
-        ) : (
+        ) : shopMode === 'supplies' ? (
           /* Supplies Grid */
           <div className="shop-items-grid">
             {SUPPLY_ITEMS.map(item => {
@@ -219,6 +238,76 @@ const ShopPanel: React.FC<Props> = ({ player, onClose, onBuy, onBuySupply }) => 
                 </div>
               );
             })}
+          </div>
+        ) : (
+          /* Blessings Shop Tab */
+          <div className="blessings-shop-container" style={{ display: 'flex', flexDirection: 'column', gap: '16px', overflowY: 'auto', flex: 1, paddingRight: '6px' }}>
+            <div className="blessings-shop-header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(255,255,255,0.02)', padding: '12px 16px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
+              <div>
+                <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--amber-400)' }}>✨ Grizzly Adams Shrine of Blessings</div>
+                <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Each blessing reduces your EXP and Skill progress loss upon death by 20%. Get all 5 to lose nothing!</div>
+              </div>
+              <div>
+                <button
+                  className="buy-all-blessings-btn"
+                  disabled={player.blessings.every(Boolean) || player.gold < (5 - player.blessings.filter(Boolean).length) * getBlessingCost(player.level)}
+                  onClick={onBuyAllBlessings}
+                  style={{
+                    padding: '8px 16px',
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    borderRadius: '6px',
+                    border: 'none',
+                    background: player.blessings.every(Boolean) ? 'rgba(255,255,255,0.03)' : 'linear-gradient(90deg, var(--amber-500), var(--amber-600))',
+                    color: player.blessings.every(Boolean) ? 'var(--text-muted)' : '#000',
+                    cursor: player.blessings.every(Boolean) ? 'not-allowed' : 'pointer',
+                    boxShadow: player.blessings.every(Boolean) ? 'none' : '0 4px 15px rgba(245, 158, 11, 0.25)',
+                    transition: 'all 0.2s ease'
+                  }}
+                >
+                  {player.blessings.every(Boolean) ? '✓ Fully Blessed' : `Buy All Missing (🪙 ${(5 - player.blessings.filter(Boolean).length) * getBlessingCost(player.level)}g)`}
+                </button>
+              </div>
+            </div>
+
+            <div className="shop-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', display: 'grid', gap: '12px' }}>
+              {BLESSINGS_DATA.map(bless => {
+                const isActive = player.blessings[bless.id];
+                const cost = getBlessingCost(player.level);
+                const canAfford = player.gold >= cost;
+
+                return (
+                  <div key={bless.id} className={`shop-card ${isActive ? 'active' : ''}`} style={{ borderColor: isActive ? 'var(--emerald-400)' : undefined, background: isActive ? 'rgba(16,185,129,0.02)' : undefined, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '14px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
+                    <div>
+                      <div className="shop-item-header" style={{ display: 'flex', alignItems: 'center' }}>
+                        <span style={{ fontSize: '28px', marginRight: '14px' }}>{bless.emoji}</span>
+                        <div>
+                          <div className="shop-item-name" style={{ fontWeight: 600, fontSize: '14px' }}>{bless.name}</div>
+                          <div className="shop-item-tier" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Classic Blessing #{bless.id + 1}</div>
+                        </div>
+                      </div>
+                      <div className="shop-item-desc" style={{ marginTop: '8px', fontSize: '12px', color: 'var(--text-secondary)', minHeight: '36px', lineHeight: 1.4 }}>{bless.description}</div>
+                    </div>
+                    
+                    <div className="shop-item-footer" style={{ marginTop: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <div className="shop-item-price" style={{ fontSize: '13px', fontWeight: 600 }}>🪙 {cost.toLocaleString()}g</div>
+                      {isActive ? (
+                        <span style={{ color: 'var(--emerald-400)', fontSize: '12px', fontWeight: 700 }}>✓ Active</span>
+                      ) : (
+                        <button
+                          className={`shop-buy-btn ${canAfford ? 'can-buy' : 'disabled'}`}
+                          disabled={!canAfford}
+                          onClick={() => onBuyBlessing(bless.id)}
+                          style={{ padding: '4px 10px', fontSize: '11px' }}
+                        >
+                          Buy Blessing
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
       </div>

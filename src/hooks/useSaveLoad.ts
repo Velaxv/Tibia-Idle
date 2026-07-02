@@ -115,6 +115,9 @@ export function loadGame(): { save: SaveData | null, offlineReport: any } {
       if (save.player.completedTasks === undefined) {
         save.player.completedTasks = {};
       }
+      if (save.player.blessings === undefined) {
+        save.player.blessings = [false, false, false, false, false];
+      }
       if (!save.player.vocation) {
         save.player.vocation = 'Monk';
       }

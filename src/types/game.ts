@@ -91,6 +91,8 @@ export interface Player {
   taskKills: number;
   taskPoints: number;
   completedTasks: Record<string, number>;
+  // Blessings (Etapa 5 - Blessings)
+  blessings: boolean[];
 }
 
 // ── Loot ────────────────────────────────────────────────────

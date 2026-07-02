@@ -45,6 +45,7 @@ function makePlayer(overrides: Partial<Player>): Omit<Player, 'name' | 'vocation
     taskKills: 0,
     taskPoints: 0,
     completedTasks: {},
+    blessings: [false, false, false, false, false],
     hp: 150, maxHp: 150, mana: 0, maxMana: 0,
     baseMinDmg: 2, baseMaxDmg: 5,
     ...overrides,

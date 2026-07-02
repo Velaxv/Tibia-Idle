@@ -66,6 +66,7 @@ export const INITIAL_PLAYER: Player = {
   taskKills: 0,
   taskPoints: 0,
   completedTasks: {},
+  blessings: [false, false, false, false, false],
 };
 
 // ── Monsters ──────────────────────────────────────────────────

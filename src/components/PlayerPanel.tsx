@@ -78,7 +78,26 @@ const PlayerPanel: React.FC<Props> = ({ player, onOpenShop }) => {
         </div>
         <div className="char-info">
           <div className="char-name">{player.name}</div>
-          <div className="char-level">Level <span>{player.level}</span></div>
+          <div className="char-level" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '120px' }}>
+            <span>Level {player.level}</span>
+            {player.blessings && player.blessings.some(Boolean) && (
+              <span className="char-blessings-dots" style={{ display: 'flex', gap: '3px' }} title={`${player.blessings.filter(Boolean).length} / 5 Blessings Active`}>
+                {player.blessings.map((b, idx) => (
+                  <span
+                    key={idx}
+                    style={{
+                      width: '6px',
+                      height: '6px',
+                      borderRadius: '50%',
+                      background: b ? 'var(--emerald-400)' : 'rgba(255,255,255,0.15)',
+                      boxShadow: b ? '0 0 4px var(--emerald-400)' : 'none',
+                      transition: 'all 0.2s ease'
+                    }}
+                  />
+                ))}
+              </span>
+            )}
+          </div>
         </div>
       </div>
 

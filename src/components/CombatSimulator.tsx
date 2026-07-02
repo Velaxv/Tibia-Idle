@@ -26,6 +26,7 @@ import { useToasts } from '../hooks/useToasts';
 import { MANTRA_DEFS_BY_ID } from '../constants/mantrasData';
 import { RUNES_BY_ID } from '../constants/runesData';
 import { HUNT_TASKS_BY_ID, TASK_SHOP_ITEMS_BY_ID } from '../constants/tasksData';
+import { getBlessingCost, BLESSINGS_DATA } from '../constants/blessingsData';
 
 import PlayerPanel   from './PlayerPanel';
 import CombatArena   from './CombatArena';
@@ -394,13 +395,48 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
 
       // Check player death unconditionally
       if (updatedPlayer.hp <= 0) {
+        // Calculate penalty based on active blessings
+        const activeBlessingsCount = updatedPlayer.blessings.filter(Boolean).length;
+        const penaltyFactor = 1 - (activeBlessingsCount * 0.20);
+        
+        const expLoss = Math.floor(updatedPlayer.expToNext * 0.08 * penaltyFactor);
+        const progressLoss = 15 * penaltyFactor;
+
+        let nextExp = Math.max(0, updatedPlayer.exp - expLoss);
+        
+        // Decrement skill progress (fist, sword, axe, club, distance, shielding)
+        const nextSkills = { ...updatedPlayer.skills };
+        const skillProgressKeys = ['fistProgress', 'swordProgress', 'axeProgress', 'clubProgress', 'distanceProgress', 'shieldingProgress'];
+        skillProgressKeys.forEach(k => {
+          const currentProg = nextSkills[k as keyof typeof nextSkills] || 0;
+          nextSkills[k as keyof typeof nextSkills] = Math.max(0, currentProg - progressLoss);
+        });
+
+        // Reset blessings
+        const nextBlessings = [false, false, false, false, false];
+
+        // Format message
+        let deathLogMessage = '💀 You are dead.';
+        if (activeBlessingsCount === 5) {
+          deathLogMessage += ' Your 5 blessings protected you from all EXP and Skill progress loss! All blessings were consumed.';
+        } else if (activeBlessingsCount > 0) {
+          deathLogMessage += ` You lost ${expLoss} EXP and ${progressLoss.toFixed(0)}% skill progress. Your ${activeBlessingsCount} blessings protected you from further loss. All blessings were consumed.`;
+        } else {
+          deathLogMessage += ` You lost ${expLoss} EXP and 15% skill progress. You had no blessings to protect you.`;
+        }
+
+        updatedPlayer.exp = nextExp;
+        updatedPlayer.skills = nextSkills;
+        updatedPlayer.blessings = nextBlessings;
+
         setIsRunning(false);
+        setPlayer(updatedPlayer);
         setCombatLog(prev => appendLogs(prev, [{
           id: uuidv4(), timestamp: Date.now(),
-          message: '💀 You have died. Combat stopped.',
+          message: deathLogMessage,
           type: 'death',
         }]));
-        addToast('💀 You died! Heal up and try again.', 'info');
+        addToast(activeBlessingsCount === 5 ? '💀 You died! Blessings saved your EXP.' : '💀 You died and lost EXP/Skills!', 'info');
       }
     }, TICK_MS);
 
@@ -682,6 +718,49 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
     });
   }, [addToast]);
 
+  // ── Blessings: Buy Blessing (Etapa 5 - Blessings) ──────────────
+  const handleBuyBlessing = useCallback((blessingId: number) => {
+    setPlayer(prev => {
+      const cost = getBlessingCost(prev.level);
+      if (prev.gold < cost) {
+        addToast(`⚠️ Not enough gold! (Need ${cost}g)`, 'warning');
+        return prev;
+      }
+      if (prev.blessings[blessingId]) return prev;
+
+      const nextBlessings = [...prev.blessings];
+      nextBlessings[blessingId] = true;
+
+      addToast(`✨ Received the blessing of ${BLESSINGS_DATA[blessingId]?.name}!`, 'info');
+      return {
+        ...prev,
+        gold: prev.gold - cost,
+        blessings: nextBlessings
+      };
+    });
+  }, [addToast]);
+
+  // ── Blessings: Buy All Blessings (Etapa 5 - Blessings) ──────────
+  const handleBuyAllBlessings = useCallback(() => {
+    setPlayer(prev => {
+      const cost = getBlessingCost(prev.level);
+      const missingCount = prev.blessings.filter(b => !b).length;
+      const totalCost = cost * missingCount;
+
+      if (prev.gold < totalCost) {
+        addToast(`⚠️ Not enough gold! (Need ${totalCost}g)`, 'warning');
+        return prev;
+      }
+
+      addToast(`✨ Received all 5 blessings! You are fully protected against death.`, 'info');
+      return {
+        ...prev,
+        gold: prev.gold - totalCost,
+        blessings: [true, true, true, true, true]
+      };
+    });
+  }, [addToast]);
+
   // ── Prestige ─────────────────────────────────────────────────
   const handlePrestige = useCallback(() => {
     const newPrestige: PrestigeState = {
@@ -801,6 +880,8 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
           onClose={() => setShowShop(false)}
           onBuy={handleBuy}
           onBuySupply={handleBuySupply}
+          onBuyBlessing={handleBuyBlessing}
+          onBuyAllBlessings={handleBuyAllBlessings}
         />
       )}
       {showAchievements && (
