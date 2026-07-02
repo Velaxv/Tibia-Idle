@@ -1,0 +1,386 @@
+.forge-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.forge-modal {
+  width: 90%;
+  max-width: 900px;
+  height: 90%;
+  max-height: 680px;
+  background: rgba(26, 26, 26, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.forge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.forge-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--amber-400);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.forge-close-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.forge-close-btn:hover {
+  color: var(--white);
+}
+
+.forge-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Left side: Depot Chest */
+.forge-depot {
+  width: 40%;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px;
+  background: rgba(20, 20, 20, 0.5);
+}
+
+.forge-subtitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  margin-bottom: 12px;
+  letter-spacing: 0.03em;
+}
+
+.depot-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.depot-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+}
+
+.depot-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.depot-item-emoji {
+  font-size: 1.5rem;
+}
+
+.depot-item-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.depot-item-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  text-transform: capitalize;
+}
+
+.depot-item-qty {
+  font-size: 0.75rem;
+  color: var(--amber-400);
+}
+
+.depot-item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.depot-sell-btn {
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--amber-400);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.depot-sell-btn:hover:not(:disabled) {
+  background: var(--amber-400);
+  color: #000;
+}
+
+.depot-sell-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-muted);
+}
+
+/* Right side: Imbue Shrine */
+.forge-imbue {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 24px;
+  overflow-y: auto;
+}
+
+.shrine-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.shrine-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+.shrine-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.shrine-slot-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.shrine-slot-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.shrine-slot-card.active {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: var(--amber-400);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.15);
+}
+
+.shrine-slot-icon {
+  font-size: 1.5rem;
+}
+
+.shrine-slot-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.shrine-slot-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.shrine-slot-equipped {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  text-transform: capitalize;
+}
+
+.shrine-slot-imb {
+  font-size: 0.7rem;
+  color: var(--emerald-400);
+  font-weight: 600;
+}
+
+/* Recipes */
+.shrine-recipes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.shrine-recipe-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.shrine-recipe-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.shrine-recipe-card.active {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: var(--amber-400);
+}
+
+.shrine-recipe-card.dimmed {
+  opacity: 0.4;
+}
+
+.recipe-emoji {
+  font-size: 1.5rem;
+}
+
+.recipe-meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.recipe-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.recipe-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.recipe-warning {
+  font-size: 0.7rem;
+  color: var(--red-400);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* Recipe details */
+.shrine-recipe-details {
+  margin-top: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.details-header {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+.details-mats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.details-mat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-heading);
+}
+
+.text-green {
+  color: var(--emerald-400);
+  font-weight: 600;
+}
+
+.text-red {
+  color: var(--red-400);
+  font-weight: 600;
+}
+
+.shrine-error-msg {
+  color: var(--red-400);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.shrine-craft-btn {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.shrine-craft-btn.active {
+  background: linear-gradient(90deg, var(--amber-500), var(--amber-600));
+  color: #000;
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+}
+
+.shrine-craft-btn.active:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+}
+
+.shrine-craft-btn.disabled {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.96); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

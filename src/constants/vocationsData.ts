@@ -39,6 +39,8 @@ function makePlayer(overrides: Partial<Player>): Omit<Player, 'name' | 'vocation
     foodRegenBonus: 0,
     activeRuneId: null,
     runeCooldown: 0,
+    materials: {},
+    imbuements: { weapon: null, armor: null, helmet: null, shield: null },
     hp: 150, maxHp: 150, mana: 0, maxMana: 0,
     baseMinDmg: 2, baseMaxDmg: 5,
     ...overrides,

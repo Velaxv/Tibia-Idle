@@ -60,6 +60,8 @@ export const INITIAL_PLAYER: Player = {
   foodRegenBonus: 0,
   activeRuneId: null,
   runeCooldown: 0,
+  materials: {},
+  imbuements: { weapon: null, armor: null, helmet: null, shield: null },
 };
 
 // ── Monsters ──────────────────────────────────────────────────

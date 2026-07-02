@@ -226,11 +226,21 @@ const PlayerPanel: React.FC<Props> = ({ player, onOpenShop }) => {
         <div className="equipment-slots">
           {(Object.entries(player.equipment) as [string, string | null][]).map(([slot, itemId]) => {
             const item = itemId ? SHOP_ITEMS_BY_ID[itemId] : null;
+            const imb = player.imbuements[slot as keyof typeof player.imbuements];
             return (
               <div className="equip-slot" key={slot} onClick={onOpenShop} title={item?.name ?? `Empty ${slot}`}>
                 <div className="equip-slot-icon">{item ? item.emoji : SLOT_ICONS[slot]}</div>
-                <div className="equip-slot-info">
-                  <div className="equip-slot-name">{item ? item.name : `— ${slot.charAt(0).toUpperCase() + slot.slice(1)}`}</div>
+                <div className="equip-slot-info" style={{ width: '100%', overflow: 'hidden' }}>
+                  <div className="equip-slot-name-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', gap: '8px' }}>
+                    <span className="equip-slot-name" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', flex: 1 }}>
+                      {item ? item.name : `— ${slot.charAt(0).toUpperCase() + slot.slice(1)}`}
+                    </span>
+                    {imb && (
+                      <span className="equip-imb-badge" style={{ fontSize: '10px', background: 'rgba(16,185,129,0.15)', color: 'var(--emerald-400)', padding: '1px 6px', borderRadius: '4px', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                        {imb.type === 'vampirism' ? '🧛' : imb.type === 'void' ? '🌌' : imb.type === 'strike' ? '💥' : '🛡️'} {imb.ticksRemaining * 2}s
+                      </span>
+                    )}
+                  </div>
                   {item && (
                     <div className="equip-slot-bonus">
                       {[

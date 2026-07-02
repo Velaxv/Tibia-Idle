@@ -15,7 +15,7 @@ import type { FloatEvent } from './FloatingNumbers';
 import {
   INITIAL_PLAYER, INITIAL_MONSTER, MONSTERS, ZONES,
 } from '../constants/gameData';
-import { SHOP_ITEMS_BY_ID, SUPPLY_ITEMS_BY_ID } from '../constants/shopData';
+import { SHOP_ITEMS_BY_ID, SUPPLY_ITEMS_BY_ID, MATERIAL_ITEMS } from '../constants/shopData';
 import { INITIAL_PRESTIGE_STATE, computePrestigeMultipliers } from '../engine/prestige';
 import { resolveCombatTick, appendLogs, getEquipmentBonuses } from '../engine/combat';
 import { buildInitialAchievements, checkAchievements } from '../engine/achievements';
@@ -32,6 +32,7 @@ import ShopPanel     from './ShopPanel';
 import AchievementsPanel from './AchievementsPanel';
 import BestiaryPanel from './BestiaryPanel';
 import PrestigeModal from './PrestigeModal';
+import ForgePanel from './ForgePanel';
 import ToastContainer from './ToastContainer';
 
 import '../styles/CombatSimulator.css';
@@ -72,6 +73,7 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
   const [showAchievements, setShowAchievements] = useState(false);
   const [showBestiary,     setShowBestiary]     = useState(false);
   const [showPrestige,     setShowPrestige]     = useState(false);
+  const [showForge,        setShowForge]        = useState(false);
   const [saveToast,        setSaveToast]        = useState('');
 
   // ── Floating numbers ─────────────────────────────────────────
@@ -273,8 +275,19 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
       ];
       if (floats.length > 0) setFloatEvents(floats);
 
+      // Automatically stash creature products
+      const updatedMaterials = { ...p.materials };
+      if (result.monsterDied) {
+        result.lootItems.forEach(item => {
+          const lowerName = item.name.toLowerCase();
+          if (lowerName in MATERIAL_ITEMS) {
+            updatedMaterials[lowerName] = (updatedMaterials[lowerName] ?? 0) + 1;
+          }
+        });
+      }
+
       // Apply player delta
-      const updatedPlayer: Player = { ...p, ...result.playerDelta };
+      const updatedPlayer: Player = { ...p, ...result.playerDelta, materials: updatedMaterials };
 
       // Check level-up toasts
       if (updatedPlayer.level > p.level) {
@@ -424,7 +437,8 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
     let totalValue = 0;
     setLootHistory(prev => prev.map(e => {
       if (e.sold) return e;
-      totalValue += e.items.reduce((s, i) => s + i.sellValue, 0);
+      const sellable = e.items.filter(i => !(i.name.toLowerCase() in MATERIAL_ITEMS));
+      totalValue += sellable.reduce((s, i) => s + i.sellValue, 0);
       return { ...e, sold: true };
     }));
     if (totalValue > 0) {
@@ -470,6 +484,80 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
     } else {
       addToast(`✨ Active Rune cleared.`, 'info');
     }
+  }, [addToast]);
+
+  // ── Forge: Sell Material (Etapa 5 - Forja) ────────────────────
+  const handleSellMaterial = useCallback((materialName: string, quantity: number) => {
+    const item = MATERIAL_ITEMS[materialName];
+    if (!item) return;
+
+    setPlayer(prev => {
+      const current = prev.materials[materialName] ?? 0;
+      if (current < quantity) return prev;
+      const val = item.sellValue * quantity;
+      return {
+        ...prev,
+        gold: prev.gold + val,
+        materials: {
+          ...prev.materials,
+          [materialName]: current - quantity
+        }
+      };
+    });
+    addToast(`💰 Sold ${quantity}x ${materialName} for ${item.sellValue * quantity} gold!`, 'sell');
+  }, [addToast]);
+
+  // ── Forge: Apply Imbuement (Etapa 5 - Forja) ─────────────────
+  const handleApplyImbuement = useCallback((slot: 'weapon' | 'armor' | 'helmet' | 'shield', type: 'vampirism' | 'void' | 'strike' | 'protection') => {
+    const recipes = {
+      vampirism: { gold: 200, mats: { 'carrion worm fang': 5 } },
+      void: { gold: 200, mats: { 'worm gut': 10 } },
+      strike: { gold: 400, mats: { 'wolf tooth': 5, 'iron ore': 5 } },
+      protection: { gold: 300, mats: { 'bear paw': 5, 'piece of marble': 5 } }
+    };
+
+    const recipe = recipes[type];
+    if (!recipe) return;
+
+    setPlayer(prev => {
+      if (!prev.equipment[slot]) {
+        addToast(`⚠️ You must equip an item in the ${slot} slot first!`, 'warning');
+        return prev;
+      }
+
+      if (prev.gold < recipe.gold) {
+        addToast(`⚠️ Not enough gold! (Need ${recipe.gold}g)`, 'warning');
+        return prev;
+      }
+      
+      for (const mat in recipe.mats) {
+        const req = recipe.mats[mat as keyof typeof recipe.mats];
+        const owned = prev.materials[mat] ?? 0;
+        if (owned < req) {
+          addToast(`⚠️ Not enough materials! (Need ${req}x ${mat})`, 'warning');
+          return prev;
+        }
+      }
+
+      const newMats = { ...prev.materials };
+      for (const mat in recipe.mats) {
+        const req = recipe.mats[mat as keyof typeof recipe.mats];
+        newMats[mat] = (newMats[mat] ?? 0) - req;
+      }
+
+      const newImbs = {
+        ...prev.imbuements,
+        [slot]: { type, ticksRemaining: 1000 }
+      };
+
+      addToast(`🔨 Successfully imbued ${slot} with ${type}!`, 'info');
+      return {
+        ...prev,
+        gold: prev.gold - recipe.gold,
+        materials: newMats,
+        imbuements: newImbs
+      };
+    });
   }, [addToast]);
 
   // ── Prestige ─────────────────────────────────────────────────
@@ -579,6 +667,7 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
           onOpenAchievements={() => setShowAchievements(true)}
           onOpenBestiary={() => setShowBestiary(true)}
           onOpenPrestige={() => setShowPrestige(true)}
+          onOpenForge={() => setShowForge(true)}
         />
       </div>
 
@@ -611,6 +700,14 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
           onClose={() => setShowPrestige(false)}
           onPrestige={handlePrestige}
           onSpendPoint={handleSpendPrestigePoint}
+        />
+      )}
+      {showForge && (
+        <ForgePanel
+          player={player}
+          onClose={() => setShowForge(false)}
+          onSellMaterial={handleSellMaterial}
+          onApplyImbuement={handleApplyImbuement}
         />
       )}
 

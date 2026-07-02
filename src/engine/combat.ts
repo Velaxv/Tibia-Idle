@@ -215,11 +215,24 @@ export function resolveCombatTick(
     // Knight counter-strike happens on defense, not attack.
     // Druid poison happens here.
     
-    const dmg = calculatePlayerDamage(player, eqBonus, mantraDmgMult, charmDmgMult, isSpecial);
+    let dmg = calculatePlayerDamage(player, eqBonus, mantraDmgMult, charmDmgMult, isSpecial);
+
+    // Check Critical Hit imbuement (Strike)
+    let isCrit = false;
+    if (player.imbuements?.weapon?.type === 'strike' && chance(0.10)) {
+      dmg = Math.floor(dmg * 1.5);
+      isCrit = true;
+    }
+
     monsterHp = Math.max(0, monsterHp - dmg);
     damageDealt.push(dmg);
     totalDmgDealtThisTurn += dmg;
-    entries.push(logEntry(`You deal ${dmg} damage to a ${monster.name.toLowerCase()}.`, 'damage-monster'));
+
+    if (isCrit) {
+      entries.push(logEntry(`💥 CRITICAL STRIKE! You deal ${dmg} damage to a ${monster.name.toLowerCase()}.`, 'special'));
+    } else {
+      entries.push(logEntry(`You deal ${dmg} damage to a ${monster.name.toLowerCase()}.`, 'damage-monster'));
+    }
 
     // Druid Nature's Wrath poison
     if (player.vocation === 'Druid' && (mBonuses.guaranteedSpecial || chance(0.20))) {
@@ -264,6 +277,32 @@ export function resolveCombatTick(
     const lMp = Math.floor(totalDmgDealtThisTurn * 0.03);
     if (lMp > 0) {
       playerMana = Math.min(player.maxMana + (eqBonus.maxMana ?? 0), playerMana + lMp);
+    }
+  }
+
+  // ── Imbuement Leech (Vampirism & Void) ──
+  if (totalDmgDealtThisTurn > 0) {
+    let vampLeechPct = 0;
+    if (player.imbuements?.weapon?.type === 'vampirism') vampLeechPct += 0.04;
+    if (player.imbuements?.armor?.type === 'vampirism') vampLeechPct += 0.04;
+    if (vampLeechPct > 0) {
+      const vHp = Math.floor(totalDmgDealtThisTurn * vampLeechPct);
+      if (vHp > 0) {
+        playerHp = Math.min(player.maxHp + (eqBonus.maxHp ?? 0), playerHp + vHp);
+        healAmount += vHp;
+        entries.push(logEntry(`🧛 Vampirism imbuement leech restores ${vHp} HP.`, 'heal'));
+      }
+    }
+
+    let voidLeechPct = 0;
+    if (player.imbuements?.weapon?.type === 'void') voidLeechPct += 0.03;
+    if (player.imbuements?.helmet?.type === 'void') voidLeechPct += 0.03;
+    if (voidLeechPct > 0) {
+      const vMp = Math.floor(totalDmgDealtThisTurn * voidLeechPct);
+      if (vMp > 0) {
+        playerMana = Math.min(player.maxMana + (eqBonus.maxMana ?? 0), playerMana + vMp);
+        entries.push(logEntry(`🌌 Void imbuement leech restores ${vMp} Mana.`, 'heal'));
+      }
     }
   }
 
@@ -335,7 +374,11 @@ export function resolveCombatTick(
       const totalReduction = mantraDmgReduction + charmDmgReduction; // e.g. 0.35 + 0.12 = 0.47
       rawDmg = Math.floor(rawDmg * (1 - totalReduction));
 
-      const defense = eqBonus.defense ?? 0;
+      let extraDefense = 0;
+      if (player.imbuements?.armor?.type === 'protection') extraDefense += 5;
+      if (player.imbuements?.shield?.type === 'protection') extraDefense += 5;
+
+      const defense = (eqBonus.defense ?? 0) + extraDefense;
       let monsterDmg = Math.max(1, rawDmg - defense);
 
       // Knight counter-strike
@@ -506,6 +549,22 @@ export function resolveCombatTick(
     }
   }
 
+  // ── Tick Imbuements (Etapa 5 - Forja) ──
+  const newImbuements = { ...player.imbuements };
+  for (const slot in newImbuements) {
+    const key = slot as keyof typeof newImbuements;
+    const imb = newImbuements[key];
+    if (imb && imb.ticksRemaining > 0) {
+      const nextTicks = imb.ticksRemaining - 1;
+      if (nextTicks === 0) {
+        newImbuements[key] = null;
+        entries.push(logEntry(`🔨 Your imbuement of ${imb.type} on your ${key} has worn off.`, 'info'));
+      } else {
+        newImbuements[key] = { ...imb, ticksRemaining: nextTicks };
+      }
+    }
+  }
+
   const playerDelta: Partial<Player> = {
     hp: playerHp, maxHp: baseMaxHp, mana: playerMana, maxMana: baseMaxMana, gold, exp, expToNext, level,
     skills, soulPoints, activeMantraId, mantraTicksRemaining,
@@ -514,7 +573,8 @@ export function resolveCombatTick(
     foodTicksRemaining: foodTicks,
     foodRegenBonus: foodRegen,
     activeRuneId: player.activeRuneId,
-    runeCooldown: runeCooldown
+    runeCooldown: runeCooldown,
+    imbuements: newImbuements
   };
 
   return { playerDelta, monsterHp, newEntries: entries, monsterDied, lootGold, lootItems, damageDealt, healAmount };

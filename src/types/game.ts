@@ -78,6 +78,14 @@ export interface Player {
   // Active Rune (Etapa 5 - Runas)
   activeRuneId: string | null;
   runeCooldown: number;
+  // Forge & Imbuements (Etapa 5 - Forja)
+  materials: Record<string, number>;
+  imbuements: {
+    weapon: { type: 'vampirism' | 'void' | 'strike' | 'protection'; ticksRemaining: number } | null;
+    armor: { type: 'vampirism' | 'void' | 'strike' | 'protection'; ticksRemaining: number } | null;
+    helmet: { type: 'vampirism' | 'void' | 'strike' | 'protection'; ticksRemaining: number } | null;
+    shield: { type: 'vampirism' | 'void' | 'strike' | 'protection'; ticksRemaining: number } | null;
+  };
 }
 
 // ── Loot ────────────────────────────────────────────────────

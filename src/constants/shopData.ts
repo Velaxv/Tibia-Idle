@@ -187,3 +187,18 @@ export const SUPPLY_ITEMS: SupplyItem[] = [
 
 export const SUPPLY_ITEMS_BY_ID: Record<string, SupplyItem> =
   Object.fromEntries(SUPPLY_ITEMS.map(i => [i.id, i]));
+
+export const MATERIAL_ITEMS: Record<string, { sellValue: number; emoji: string }> = {
+  'worm gut': { sellValue: 15, emoji: '🪱' },
+  'carrion worm fang': { sellValue: 25, emoji: '🦷' },
+  'lump of dirt': { sellValue: 3, emoji: '💩' },
+  'bear paw': { sellValue: 15, emoji: '🐾' },
+  'bear fur': { sellValue: 30, emoji: '🧥' },
+  'wolf paw': { sellValue: 10, emoji: '🐾' },
+  'wolf tooth': { sellValue: 25, emoji: '🦷' },
+  'vial of blood': { sellValue: 60, emoji: '🧪' },
+  'iron ore': { sellValue: 20, emoji: '🪨' },
+  'piece of marble': { sellValue: 35, emoji: '💎' },
+  'dwarven pickaxe': { sellValue: 150, emoji: '⛏️' },
+  'axe ring': { sellValue: 50, emoji: '💍' }
+};

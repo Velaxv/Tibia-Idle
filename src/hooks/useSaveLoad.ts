@@ -97,6 +97,12 @@ export function loadGame(): { save: SaveData | null, offlineReport: any } {
       if (save.player.runeCooldown === undefined) {
         save.player.runeCooldown = 0;
       }
+      if (save.player.materials === undefined) {
+        save.player.materials = {};
+      }
+      if (save.player.imbuements === undefined) {
+        save.player.imbuements = { weapon: null, armor: null, helmet: null, shield: null };
+      }
       if (!save.player.vocation) {
         save.player.vocation = 'Monk';
       }

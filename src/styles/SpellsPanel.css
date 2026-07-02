@@ -1,0 +1,312 @@
+/* ============================================================
+   SPELLS & MANTRAS PANEL — Stylesheet
+   ============================================================ */
+
+.spells-mantras-panel {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-dim);
+  padding-bottom: 10px;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title-icon {
+  font-size: 18px;
+}
+
+.soul-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--amber-400);
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  padding: 4px 10px;
+  border-radius: 99px;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.05);
+}
+
+.panel-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.section-subtitle {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.spells-grid,
+.mantras-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .spells-grid,
+  .mantras-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Cards base ── */
+.spell-card,
+.mantra-card {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-md);
+  text-align: left;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* ── Spells Card ── */
+.spell-card.no-mana {
+  opacity: 0.65;
+  border-color: rgba(239, 68, 68, 0.1);
+}
+
+.spell-icon-wrapper,
+.mantra-icon-wrapper {
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* ── Cooldown Overlay ── */
+.cooldown-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 15, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cooldown-overlay::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--cooldown-pct);
+  background: rgba(99, 102, 241, 0.15);
+  transition: height 0.2s linear;
+}
+
+.cooldown-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--indigo-400);
+  z-index: 2;
+}
+
+.spell-info,
+.mantra-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.spell-name-row,
+.mantra-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.spell-name,
+.mantra-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spell-cost,
+.mantra-cost {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--indigo-400);
+  flex-shrink: 0;
+}
+
+.mantra-cost {
+  color: var(--amber-400);
+}
+
+.spell-desc,
+.mantra-desc {
+  font-size: 10px;
+  color: var(--text-secondary);
+  line-height: 1.3;
+  margin: 3px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.spell-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.status-badge {
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.status-badge.ready {
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--emerald-400);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+
+.status-badge.cooldown {
+  background: rgba(99, 102, 241, 0.08);
+  color: var(--indigo-400);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.mana-warn {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--red-400);
+}
+
+/* ── Mantra Button Card ── */
+.mantra-card {
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.mantra-card:hover:not(:disabled):not(.locked) {
+  background: rgba(245, 158, 11, 0.04);
+  border-color: rgba(245, 158, 11, 0.2);
+  transform: translateY(-1px);
+}
+
+.mantra-card.active {
+  background: rgba(245, 158, 11, 0.06);
+  border-color: var(--amber-500);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.12);
+  cursor: default;
+}
+
+.mantra-card.locked {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.active-badge {
+  position: absolute;
+  inset: 0;
+  background: rgba(245, 158, 11, 0.08);
+  border-radius: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--amber-400);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { background: rgba(245, 158, 11, 0.08); }
+  50%       { background: rgba(245, 158, 11, 0.18); }
+}
+
+.mantra-status {
+  margin-top: 2px;
+}
+
+.mantra-duration {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--amber-400);
+}
+
+.mantra-cast-action {
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.mantra-cast-action.ready {
+  background: rgba(245, 158, 11, 0.08);
+  color: var(--amber-400);
+  border: 1px solid rgba(245, 158, 11, 0.15);
+}
+
+.mantra-cast-action.cost-warn {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
