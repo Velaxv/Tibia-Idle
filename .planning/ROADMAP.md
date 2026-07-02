@@ -10,7 +10,7 @@ A two-phase journey to build a high-fidelity client-side browser Idle RPG inspir
 - [x] **Phase 2: Persistence & Offline Progress** - Implement state saving/loading and offline progress delta calculations.
 - [x] **Phase 3: Vocation Spells, Mantras & Cooldowns** - Implement active combat spells, Soul Point-based mantras, and cooldown management with UI displays.
 - [x] **Phase 4: Equipment Stats, Expanded Shop & Loot Drops** - Implement weapon/armor defense stats, purchase and equip gear, and scale combat stats based on equipment.
-- [ ] **Phase 5: Bestiary, Achievements & Prestige Panel** - Add bestiary UI panel with kill-count bonuses, achievements, and prestige upgrades (+XP/+Dmg).
+- [x] **Phase 5: Bestiary, Achievements & Prestige Panel** - Add bestiary UI panel with kill-count bonuses, achievements, and prestige upgrades (+XP/+Dmg).
 - [ ] **Phase 6: Advanced Hunting Grounds & Boss Spawns** - Add classic Tibia areas (Cyclopolis, Dragon Lair, PoI) and rare boss encounters.
 
 ## Phase Details
@@ -97,7 +97,7 @@ Plans:
 
 **Plans:** 1 plan
 
-- [ ] 05-01: Bestiary, Achievement checklist, and Prestige Shop panels
+- [x] 05-01: Bestiary, Achievement checklist, and Prestige Shop panels
 
 ### Phase 6: Advanced Hunting Grounds & Boss Spawns
 
@@ -120,5 +120,5 @@ Plans:
 | 2. Persistence & Offline Progress | 1/1 | Complete | 2026-07-02 |
 | 3. Vocation Spells, Mantras & Cooldowns | 1/1 | Complete | 2026-07-02 |
 | 4. Equipment Stats, Expanded Shop & Loot Drops | 1/1 | Complete | 2026-07-02 |
-| 5. Bestiary, Achievements & Prestige Panel | 0/1 | Pending | - |
+| 5. Bestiary, Achievements & Prestige Panel | 1/1 | Complete | 2026-07-02 |
 | 6. Advanced Hunting Grounds & Boss Spawns | 0/1 | Pending | - |
