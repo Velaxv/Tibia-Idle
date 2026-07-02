@@ -336,9 +336,55 @@ export function resolveCombatTick(
   const maxHp = baseMaxHp + (eqBonus.maxHp ?? 0);
   const maxMana = baseMaxMana + (eqBonus.maxMana ?? 0);
 
+  // ── Potion Auto-Use (Etapa 5 - Suprimentos) ──
+  const newSupplies = { ...player.supplies };
+  
+  if (playerHp / maxHp <= 0.35 && newSupplies.healthPotion > 0) {
+    newSupplies.healthPotion--;
+    const healAmt = 60;
+    playerHp = Math.min(maxHp, playerHp + healAmt);
+    entries.push(logEntry(`🧪 You consume a Health Potion, recovering ${healAmt} HP.`, 'heal'));
+  }
+  
+  if (playerMana / maxMana <= 0.20 && newSupplies.manaPotion > 0) {
+    newSupplies.manaPotion--;
+    const manaAmt = 40;
+    playerMana = Math.min(maxMana, playerMana + manaAmt);
+    entries.push(logEntry(`🧪 You consume a Mana Potion, recovering ${manaAmt} Mana.`, 'heal'));
+  }
+
+  // ── Food Buff Auto-Use (Etapa 5 - Suprimentos) ──
+  let foodTicks = player.foodTicksRemaining;
+  let foodRegen = player.foodRegenBonus;
+  
+  if (foodTicks > 0) {
+    foodTicks--;
+    if (foodTicks === 0) {
+      foodRegen = 0;
+      entries.push(logEntry(`🍗 The effects of your food have worn off.`, 'info'));
+    }
+  }
+  
+  if (foodTicks <= 0) {
+    if (newSupplies.ham > 0) {
+      newSupplies.ham--;
+      foodTicks = 15; // 30 seconds (15 ticks)
+      foodRegen = 4; // +4 hp/mana per tick
+      entries.push(logEntry(`🥩 You eat a delicious Ham. You feel full.`, 'info'));
+    } else if (newSupplies.meat > 0) {
+      newSupplies.meat--;
+      foodTicks = 10; // 20 seconds (10 ticks)
+      foodRegen = 2; // +2 hp/mana per tick
+      entries.push(logEntry(`🍖 You eat a piece of Meat. You feel full.`, 'info'));
+    }
+  }
+
   // Passive regen
-  playerHp = Math.min(maxHp, playerHp + HP_REGEN_PER_TICK + (mBonuses.hpRegenBonus ?? 0));
-  playerMana = Math.min(maxMana, playerMana + MANA_REGEN_PER_TICK + (eqBonus.manaRegen ?? 0) + (mBonuses.manaRegenBonus ?? 0));
+  const totalHpRegen = HP_REGEN_PER_TICK + (mBonuses.hpRegenBonus ?? 0) + foodRegen;
+  const totalManaRegen = MANA_REGEN_PER_TICK + (eqBonus.manaRegen ?? 0) + (mBonuses.manaRegenBonus ?? 0) + foodRegen;
+
+  playerHp = Math.min(maxHp, playerHp + totalHpRegen);
+  playerMana = Math.min(maxMana, playerMana + totalManaRegen);
 
   // Tick cooldowns
   const newCooldowns = { ...spellCooldowns };
@@ -404,7 +450,10 @@ export function resolveCombatTick(
   const playerDelta: Partial<Player> = {
     hp: playerHp, maxHp: baseMaxHp, mana: playerMana, maxMana: baseMaxMana, gold, exp, expToNext, level,
     skills, soulPoints, activeMantraId, mantraTicksRemaining,
-    spellCooldowns: newCooldowns
+    spellCooldowns: newCooldowns,
+    supplies: newSupplies,
+    foodTicksRemaining: foodTicks,
+    foodRegenBonus: foodRegen
   };
 
   return { playerDelta, monsterHp, newEntries: entries, monsterDied, lootGold, lootItems, damageDealt, healAmount };

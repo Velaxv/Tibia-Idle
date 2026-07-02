@@ -352,3 +352,54 @@
   font-family: var(--font-mono);
   margin-top: 1px;
 }
+
+/* ── Supplies Section ── */
+.supplies-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.food-status-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--amber-400);
+  background: rgba(251, 191, 36, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+.supplies-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.supply-item-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 4px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-sm);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.supply-item-chip:hover {
+  background: rgba(99, 102, 241, 0.05);
+  border-color: var(--border-glow);
+}
+
+.supply-icon {
+  font-size: 16px;
+}
+
+.supply-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}

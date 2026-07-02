@@ -60,8 +60,17 @@ export interface Player {
   activeMantraId: string | null;
   mantraTicksRemaining: number;
   
-  // Spells
+  // Spell cooldowns (ticks remaining)
   spellCooldowns: Record<string, number>;
+  // Supplies & Buffs (Etapa 5 - Suprimentos)
+  supplies: {
+    healthPotion: number;
+    manaPotion: number;
+    meat: number;
+    ham: number;
+  };
+  foodTicksRemaining: number;
+  foodRegenBonus: number;
 }
 
 // ── Loot ────────────────────────────────────────────────────

@@ -15,7 +15,7 @@ import type { FloatEvent } from './FloatingNumbers';
 import {
   INITIAL_PLAYER, INITIAL_MONSTER, MONSTERS, ZONES,
 } from '../constants/gameData';
-import { SHOP_ITEMS_BY_ID } from '../constants/shopData';
+import { SHOP_ITEMS_BY_ID, SUPPLY_ITEMS_BY_ID } from '../constants/shopData';
 import { INITIAL_PRESTIGE_STATE, computePrestigeMultipliers } from '../engine/prestige';
 import { resolveCombatTick, appendLogs, getEquipmentBonuses } from '../engine/combat';
 import { buildInitialAchievements, checkAchievements } from '../engine/achievements';
@@ -398,6 +398,26 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
     addToast(`⚙️ Equipped ${item.name}!`, 'info');
   }, [addToast]);
 
+  // ── Shop: buy supplies ────────────────────────────────────────
+  const handleBuySupply = useCallback((supplyId: string, quantity: number) => {
+    const item = SUPPLY_ITEMS_BY_ID[supplyId];
+    if (!item) return;
+
+    const totalPrice = item.price * quantity;
+    setPlayer(prev => {
+      if (prev.gold < totalPrice) return prev;
+      return {
+        ...prev,
+        gold: prev.gold - totalPrice,
+        supplies: {
+          ...prev.supplies,
+          [supplyId]: (prev.supplies[supplyId as keyof typeof prev.supplies] ?? 0) + quantity
+        }
+      };
+    });
+    addToast(`🛒 Purchased ${quantity}x ${item.name}!`, 'info');
+  }, [addToast]);
+
   // ── Sell all loot ─────────────────────────────────────────────
   const handleSellAll = useCallback(() => {
     let totalValue = 0;
@@ -555,6 +575,7 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
           player={player}
           onClose={() => setShowShop(false)}
           onBuy={handleBuy}
+          onBuySupply={handleBuySupply}
         />
       )}
       {showAchievements && (

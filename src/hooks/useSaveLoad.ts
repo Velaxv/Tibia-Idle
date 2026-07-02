@@ -81,6 +81,11 @@ export function loadGame(): { save: SaveData | null, offlineReport: any } {
       if (save.player.spellCooldowns === undefined) {
         save.player.spellCooldowns = {};
       }
+      if (save.player.supplies === undefined) {
+        save.player.supplies = { healthPotion: 0, manaPotion: 0, meat: 0, ham: 0 };
+        save.player.foodTicksRemaining = 0;
+        save.player.foodRegenBonus = 0;
+      }
       if (!save.player.vocation) {
         save.player.vocation = 'Monk';
       }

@@ -165,3 +165,21 @@ export const SHOP_ITEMS: ShopItem[] = [
 
 export const SHOP_ITEMS_BY_ID: Record<string, ShopItem> =
   Object.fromEntries(SHOP_ITEMS.map(i => [i.id, i]));
+
+export interface SupplyItem {
+  id: string;
+  name: string;
+  price: number;
+  emoji: string;
+  description: string;
+}
+
+export const SUPPLY_ITEMS: SupplyItem[] = [
+  { id: 'healthPotion', name: 'Health Potion', price: 20, emoji: '🧪', description: 'Restores 60 HP. Automatically consumed when HP drops below 35%.' },
+  { id: 'manaPotion', name: 'Mana Potion', price: 20, emoji: '🧪', description: 'Restores 40 Mana. Automatically consumed when Mana drops below 20%.' },
+  { id: 'meat', name: 'Meat', price: 10, emoji: '🍖', description: 'Restores +2 HP/Mana per tick for 20s. Automatically consumed when hungry.' },
+  { id: 'ham', name: 'Ham', price: 22, emoji: '🥩', description: 'Restores +4 HP/Mana per tick for 30s. Automatically consumed when hungry.' }
+];
+
+export const SUPPLY_ITEMS_BY_ID: Record<string, SupplyItem> =
+  Object.fromEntries(SUPPLY_ITEMS.map(i => [i.id, i]));

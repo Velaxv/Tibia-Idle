@@ -110,6 +110,36 @@ const PlayerPanel: React.FC<Props> = ({ player, onOpenShop }) => {
         </div>
       </div>
 
+      {/* Supplies & Food Buff */}
+      <div className="supplies-section">
+        <div className="section-label" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span>Supplies</span>
+          {player.foodTicksRemaining > 0 && (
+            <span className="food-status-badge">
+              🍗 {player.foodTicksRemaining * 2}s (+{player.foodRegenBonus}/tick)
+            </span>
+          )}
+        </div>
+        <div className="supplies-grid">
+          <div className="supply-item-chip" title="Health Potions">
+            <span className="supply-icon">🧪</span>
+            <span className="supply-count">{player.supplies?.healthPotion ?? 0}</span>
+          </div>
+          <div className="supply-item-chip" title="Mana Potions">
+            <span className="supply-icon" style={{ filter: 'hue-rotate(220deg)' }}>🧪</span>
+            <span className="supply-count">{player.supplies?.manaPotion ?? 0}</span>
+          </div>
+          <div className="supply-item-chip" title="Meat">
+            <span className="supply-icon">🍖</span>
+            <span className="supply-count">{player.supplies?.meat ?? 0}</span>
+          </div>
+          <div className="supply-item-chip" title="Ham">
+            <span className="supply-icon">🥩</span>
+            <span className="supply-count">{player.supplies?.ham ?? 0}</span>
+          </div>
+        </div>
+      </div>
+
       {/* EXP */}
       <div className="exp-section">
         <div className="exp-label-row">
