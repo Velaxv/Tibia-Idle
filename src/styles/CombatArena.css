@@ -1,0 +1,324 @@
+/* ============================================================
+   COMBAT ARENA — Center panel with monster & log
+   ============================================================ */
+
+/* ── Arena wrapper ──────────────────────────────────────────── */
+.arena-column {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Monster card ───────────────────────────────────────────── */
+.monster-card {
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.monster-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, var(--monster-glow, rgba(167,139,250,0.12)) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.monster-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.monster-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.monster-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.monster-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.monster-sprite {
+  font-size: 52px;
+  line-height: 1;
+  filter: drop-shadow(0 0 12px var(--monster-color, rgba(167,139,250,0.5)));
+  animation: float 3s ease-in-out infinite;
+  transition: filter 0.3s;
+}
+
+.monster-sprite.dying {
+  animation: double-hit-flash 0.2s ease-in-out 3;
+  filter: drop-shadow(0 0 20px rgba(239,68,68,0.9));
+}
+
+/* ── HP bar (monster) ───────────────────────────────────────── */
+.monster-hp-bar {
+  margin-top: 6px;
+}
+
+.monster-hp-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.monster-hp-name {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.monster-hp-val {
+  font-family: var(--font-mono);
+  color: var(--red-400);
+}
+
+.monster-track {
+  height: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.monster-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--red-500), var(--red-400));
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.monster-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 20%;
+  background: rgba(255,255,255,0.3);
+  border-radius: 99px;
+}
+
+/* ── Monster selector tabs ──────────────────────────────────── */
+.monster-selector {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.monster-tab {
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border-dim);
+  background: rgba(255,255,255,0.03);
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.monster-tab:hover {
+  background: rgba(99,102,241,0.1);
+  border-color: var(--border-glow);
+  color: var(--indigo-400);
+}
+
+.monster-tab.active {
+  background: linear-gradient(90deg, rgba(99,102,241,0.2), rgba(139,92,246,0.15));
+  border-color: var(--indigo-500);
+  color: var(--indigo-400);
+  box-shadow: 0 0 12px rgba(99,102,241,0.2);
+}
+
+/* ── Combat controls ────────────────────────────────────────── */
+.combat-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-start, .btn-stop {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  font-family: var(--font-body);
+}
+
+.btn-start {
+  background: linear-gradient(135deg, var(--emerald-500), #059669);
+  color: white;
+  box-shadow: var(--glow-emerald);
+}
+
+.btn-start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(16,185,129,0.5);
+}
+
+.btn-stop {
+  background: linear-gradient(135deg, var(--red-500), #dc2626);
+  color: white;
+  box-shadow: var(--glow-red);
+}
+
+.btn-stop:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(239,68,68,0.5);
+}
+
+.btn-start:active, .btn-stop:active {
+  transform: translateY(0);
+}
+
+/* ── Stats strip ────────────────────────────────────────────── */
+.combat-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.strip-stat {
+  padding: 12px;
+  text-align: center;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-md);
+}
+
+.strip-stat-value {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.strip-stat-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+/* ── Combat Log ─────────────────────────────────────────────── */
+.combat-log-card {
+  padding: 0;
+  overflow: hidden;
+  flex: 1;
+}
+
+.combat-log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.combat-log-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.log-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--indigo-400);
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+.log-count-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 8px;
+  background: rgba(99,102,241,0.15);
+  border: 1px solid rgba(99,102,241,0.25);
+  border-radius: 99px;
+  color: var(--indigo-400);
+}
+
+.combat-log-body {
+  height: 340px;
+  overflow-y: auto;
+  padding: 12px 4px 12px 12px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+}
+
+/* ── Log entries ────────────────────────────────────────────── */
+.log-entry {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  line-height: 1.4;
+  font-family: var(--font-mono);
+  animation: fadeSlideIn 0.25s ease;
+  transition: background 0.15s;
+}
+
+.log-entry:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.log-timestamp {
+  font-size: 10px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+
+.log-text { flex: 1; }
+
+/* Colored log types */
+.log-entry.damage-player .log-text { color: #f87171; }
+.log-entry.damage-monster .log-text { color: var(--emerald-400); }
+.log-entry.death .log-text { color: var(--amber-400); }
+.log-entry.loot .log-text { color: var(--cyan-400); }
+.log-entry.level-up .log-text {
+  color: var(--amber-400);
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(251,191,36,0.4);
+}
+.log-entry.skill-up .log-text {
+  color: var(--violet-400);
+  font-weight: 600;
+}
+.log-entry.heal .log-text { color: var(--sky-400); }
+.log-entry.double-hit .log-text {
+  color: var(--pink-400);
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(244,114,182,0.5);
+}
+.log-entry.info .log-text { color: var(--text-muted); }

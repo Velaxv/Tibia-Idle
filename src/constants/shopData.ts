@@ -1,0 +1,147 @@
+// ============================================================
+// SHOP DATA — Idle Tibia
+// ============================================================
+
+import type { ShopItem } from '../types/equipment';
+
+export const SHOP_ITEMS: ShopItem[] = [
+  // ── Starting Weapons ─────────────────────────────────────────
+  {
+    id: 'wooden_sword', name: 'Wooden Sword', slot: 'weapon',
+    price: 0, levelReq: 1, tier: 1, emoji: '🗡️',
+    bonus: { minDmg: 2, maxDmg: 4 }, description: '+2/+4 damage. A beginner sword.',
+  },
+  {
+    id: 'hand_axe', name: 'Hand Axe', slot: 'weapon',
+    price: 0, levelReq: 1, tier: 1, emoji: '🪓',
+    bonus: { minDmg: 3, maxDmg: 5, defense: -1 }, description: '+3/+5 damage, -1 defense.',
+  },
+  {
+    id: 'club', name: 'Club', slot: 'weapon',
+    price: 0, levelReq: 1, tier: 1, emoji: '🏏',
+    bonus: { minDmg: 1, maxDmg: 5 }, description: '+1/+5 damage. Unpredictable.',
+  },
+  {
+    id: 'bow', name: 'Bow', slot: 'weapon',
+    price: 0, levelReq: 1, tier: 1, emoji: '🏹',
+    bonus: { minDmg: 2, maxDmg: 4 }, description: 'A basic bow.',
+  },
+  {
+    id: 'wand_of_vortex', name: 'Wand of Vortex', slot: 'weapon',
+    price: 0, levelReq: 1, tier: 1, emoji: '🪄',
+    bonus: { minDmg: 1, maxDmg: 2 }, description: 'Channel basic energy.',
+  },
+  {
+    id: 'snakebite_rod', name: 'Snakebite Rod', slot: 'weapon',
+    price: 0, levelReq: 1, tier: 1, emoji: '🌿',
+    bonus: { minDmg: 1, maxDmg: 2 }, description: 'Channel basic earth magic.',
+  },
+  {
+    id: 'brass_knuckles', name: 'Brass Knuckles', slot: 'weapon',
+    price: 0, levelReq: 1, tier: 1, emoji: '🥊',
+    bonus: { minDmg: 2, maxDmg: 3 }, description: 'Enhances fist strikes.',
+  },
+
+  // ── Weapons ─────────────────────────────────────────────────
+  {
+    id: 'spiked_gloves', name: 'Spiked Gloves', slot: 'weapon',
+    price: 80, levelReq: 1, tier: 1, emoji: '🧤',
+    bonus: { minDmg: 2, maxDmg: 4 },
+    description: '+2/+4 damage. Reinforced knuckle guards.',
+  },
+  {
+    id: 'fist_wraps', name: 'Fist Wraps of Speed', slot: 'weapon',
+    price: 220, levelReq: 6, tier: 2, emoji: '🤛',
+    bonus: { minDmg: 4, maxDmg: 7 },
+    description: '+4/+7 damage. Blessed by a Monk Elder.',
+  },
+  {
+    id: 'demon_fists', name: 'Demon Fists', slot: 'weapon',
+    price: 600, levelReq: 15, tier: 3, emoji: '👹',
+    bonus: { minDmg: 10, maxDmg: 18 },
+    description: '+10/+18 damage. Forged in hellfire.',
+  },
+
+  // ── Armor ────────────────────────────────────────────────────
+  {
+    id: 'leather_armor', name: 'Leather Armor', slot: 'armor',
+    price: 50, levelReq: 1, tier: 1, emoji: '🧥',
+    bonus: { defense: 2, maxHp: 15 },
+    description: '-2 incoming damage. +15 Max HP.',
+  },
+  {
+    id: 'studded_armor', name: 'Studded Armor', slot: 'armor',
+    price: 160, levelReq: 5, tier: 2, emoji: '🦺',
+    bonus: { defense: 5, maxHp: 35 },
+    description: '-5 incoming damage. +35 Max HP.',
+  },
+  {
+    id: 'plate_armor', name: 'Plate Armor', slot: 'armor',
+    price: 500, levelReq: 14, tier: 3, emoji: '🛡️',
+    bonus: { defense: 12, maxHp: 80 },
+    description: '-12 incoming damage. +80 Max HP.',
+  },
+
+  // ── Helmets ──────────────────────────────────────────────────
+  {
+    id: 'leather_helmet', name: 'Leather Helmet', slot: 'helmet',
+    price: 30, levelReq: 1, tier: 1, emoji: '⛑️',
+    bonus: { defense: 1, maxHp: 10 },
+    description: '-1 incoming damage. +10 Max HP.',
+  },
+  {
+    id: 'iron_helmet', name: 'Iron Helmet', slot: 'helmet',
+    price: 120, levelReq: 6, tier: 2, emoji: '🪖',
+    bonus: { defense: 3, maxHp: 25 },
+    description: '-3 incoming damage. +25 Max HP.',
+  },
+  {
+    id: 'crown_helmet', name: 'Crown Helmet', slot: 'helmet',
+    price: 450, levelReq: 18, tier: 3, emoji: '👑',
+    bonus: { defense: 8, maxHp: 60, maxMana: 30 },
+    description: '-8 dmg. +60 HP. +30 Mana.',
+  },
+
+  // ── Boots ────────────────────────────────────────────────────
+  {
+    id: 'leather_boots', name: 'Leather Boots', slot: 'boots',
+    price: 25, levelReq: 1, tier: 1, emoji: '👢',
+    bonus: { maxHp: 10 },
+    description: '+10 Max HP. Light and durable.',
+  },
+  {
+    id: 'steel_boots', name: 'Steel Boots', slot: 'boots',
+    price: 180, levelReq: 8, tier: 2, emoji: '🦶',
+    bonus: { defense: 3, maxHp: 20 },
+    description: '-3 incoming damage. +20 Max HP.',
+  },
+  {
+    id: 'boots_of_haste', name: 'Boots of Haste', slot: 'boots',
+    price: 550, levelReq: 20, tier: 3, emoji: '⚡',
+    bonus: { defense: 5, maxHp: 40, minDmg: 2 },
+    description: 'Speed amplifies your strikes. +40 HP, +2 min dmg.',
+  },
+
+  // ── Amulets ──────────────────────────────────────────────────
+  {
+    id: 'mana_amulet', name: 'Mana Amulet', slot: 'amulet',
+    price: 70, levelReq: 1, tier: 1, emoji: '📿',
+    bonus: { maxMana: 25, manaRegen: 1 },
+    description: '+25 Max Mana. +1 mana regen/tick.',
+  },
+  {
+    id: 'energy_ring', name: 'Energy Ring', slot: 'amulet',
+    price: 250, levelReq: 7, tier: 2, emoji: '💍',
+    bonus: { maxMana: 55, manaRegen: 2, maxHp: 20 },
+    description: '+55 Mana. +2 regen/tick. +20 HP.',
+  },
+  {
+    id: 'blessed_pendant', name: 'Blessed Pendant', slot: 'amulet',
+    price: 700, levelReq: 18, tier: 3, emoji: '🔮',
+    bonus: { maxMana: 100, manaRegen: 4, maxHp: 50, defense: 3 },
+    description: 'Holy enchantment. +100 Mana, +4 regen, +50 HP, -3 dmg.',
+  },
+];
+
+export const SHOP_ITEMS_BY_ID: Record<string, ShopItem> =
+  Object.fromEntries(SHOP_ITEMS.map(i => [i.id, i]));

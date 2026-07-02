@@ -1,0 +1,112 @@
+/* ============================================================
+   COMBAT SIMULATOR v2 — Main layout
+   ============================================================ */
+
+/* ── Root container ──────────────────────────────────────────── */
+.simulator-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-base);
+  position: relative;
+}
+
+/* ── Action bar (top) ────────────────────────────────────────── */
+.action-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  background: rgba(10,10,18,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.game-logo {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--indigo-400), var(--violet-400), var(--amber-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bar-btn {
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-dim);
+  background: rgba(255,255,255,0.04);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  transition: all 0.2s;
+}
+
+.bar-btn:hover {
+  background: rgba(99,102,241,0.12);
+  border-color: var(--border-glow);
+  color: var(--indigo-400);
+}
+
+.bar-btn.danger:hover {
+  background: rgba(239,68,68,0.12);
+  border-color: rgba(239,68,68,0.35);
+  color: var(--red-400);
+}
+
+/* ── Three-column grid ───────────────────────────────────────── */
+.simulator-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr 300px;
+  gap: 16px;
+  padding: 20px 24px 40px;
+  flex: 1;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .simulator-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  .simulator-grid { grid-template-columns: 1fr; padding: 12px; }
+}
+
+/* ── Save indicator ─────────────────────────────────────────── */
+.save-indicator {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 8px 16px;
+  background: rgba(16,185,129,0.15);
+  border: 1px solid rgba(16,185,129,0.35);
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--emerald-400);
+  z-index: 200;
+  animation: fadeIn 0.3s ease;
+  pointer-events: none;
+}
+
+/* ── Monster sprite dying animation ─────────────────────────── */
+.monster-sprite.dying {
+  animation: pulse-danger 0.6s ease-in-out infinite;
+}
+
+@keyframes pulse-danger {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(239,68,68,0.5)); }
+  50%       { filter: drop-shadow(0 0 12px rgba(239,68,68,0.9)); }
+}
+
+/* ── Arena column helper ─────────────────────────────────────── */
+.arena-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}

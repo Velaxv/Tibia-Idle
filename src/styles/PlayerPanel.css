@@ -1,0 +1,352 @@
+/* ============================================================
+   PLAYER PANEL — Character stats & vitals
+   ============================================================ */
+
+.player-panel {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+/* ── Vocation badge ─────────────────────────────────────────── */
+.vocation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, rgba(139,92,246,0.2), rgba(99,102,241,0.1));
+  border: 1px solid rgba(139,92,246,0.35);
+  color: var(--violet-400);
+  width: fit-content;
+}
+
+/* ── Character header ───────────────────────────────────────── */
+.char-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.char-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(139,92,246,0.3), rgba(99,102,241,0.2));
+  border: 2px solid rgba(139,92,246,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.char-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 14px;
+  border: 1px solid rgba(139,92,246,0.2);
+  pointer-events: none;
+}
+
+.char-info {
+  flex: 1;
+}
+
+.char-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.char-level {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.char-level span {
+  color: var(--amber-400);
+  font-weight: 600;
+}
+
+/* ── Section label ──────────────────────────────────────────── */
+.section-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+/* ── Vitals (HP / Mana bars) ────────────────────────────────── */
+.vitals-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vital-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vital-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vital-label {
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vital-icon {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.vital-icon.hp    { background: var(--red-500); box-shadow: 0 0 6px var(--red-500); }
+.vital-icon.mana  { background: var(--indigo-500); box-shadow: 0 0 6px var(--indigo-500); }
+
+.vital-value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.progress-track {
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 30%;
+  background: rgba(255,255,255,0.25);
+  border-radius: 99px;
+}
+
+.progress-fill.hp   { background: linear-gradient(90deg, var(--red-500), #ff6b6b); }
+.progress-fill.mana { background: linear-gradient(90deg, var(--indigo-600), var(--indigo-400)); }
+.progress-fill.exp  { background: linear-gradient(90deg, var(--amber-500), var(--amber-400)); }
+.progress-fill.skill { background: linear-gradient(90deg, var(--violet-500), var(--violet-400)); }
+
+/* ── EXP bar ────────────────────────────────────────────────── */
+.exp-section { display: flex; flex-direction: column; gap: 6px; }
+
+.exp-label-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.exp-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.exp-pct {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--amber-400);
+}
+
+/* ── Stats grid ─────────────────────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stat-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  text-align: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.stat-chip:hover {
+  background: rgba(99,102,241,0.08);
+  border-color: var(--border-glow);
+}
+
+.stat-chip-value {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.stat-chip-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+/* ── Skills section ─────────────────────────────────────────── */
+.skills-list { display: flex; flex-direction: column; gap: 10px; }
+
+.skill-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.skill-row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skill-name {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.skill-level-badge {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--violet-400);
+}
+
+.skill-pct {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* ── Gold ───────────────────────────────────────────────────── */
+.gold-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(251, 191, 36, 0.06);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  border-radius: var(--radius-md);
+}
+
+.gold-icon { font-size: 18px; }
+
+.gold-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.gold-value {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--amber-400);
+}
+
+/* ── Shop button ────────────────────────────────────────────── */
+.open-shop-btn {
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--border-dim);
+  background: rgba(99,102,241,0.1);
+  color: var(--indigo-400);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.open-shop-btn:hover {
+  background: rgba(99,102,241,0.2);
+  border-color: var(--border-glow);
+  box-shadow: var(--glow-indigo);
+}
+
+/* ── Equipment slots ────────────────────────────────────────── */
+.equipment-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.equip-slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border-dim);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.equip-slot:hover {
+  background: rgba(99,102,241,0.06);
+  border-color: var(--border-glow);
+}
+
+.equip-slot-icon {
+  font-size: 18px;
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.equip-slot-info { flex: 1; }
+
+.equip-slot-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.equip-slot-bonus {
+  font-size: 10px;
+  color: var(--emerald-400);
+  font-family: var(--font-mono);
+  margin-top: 1px;
+}

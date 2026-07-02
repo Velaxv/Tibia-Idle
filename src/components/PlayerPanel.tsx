@@ -1,0 +1,171 @@
+// ============================================================
+// PlayerPanel.tsx v2 — with equipment slots
+// ============================================================
+import React from 'react';
+import type { Player } from '../types/game';
+import { SHOP_ITEMS_BY_ID } from '../constants/shopData';
+import { getEquipmentBonuses } from '../engine/combat';
+import '../styles/PlayerPanel.css';
+
+interface Props {
+  player: Player;
+  onOpenShop: () => void;
+}
+
+function ProgressBar({ value, max, className }: { value: number; max: number; className: string }) {
+  const pct = Math.max(0, Math.min(100, (value / max) * 100));
+  return (
+    <div className="progress-track">
+      <div className={`progress-fill ${className}`} style={{ width: `${pct}%` }} />
+    </div>
+  );
+}
+
+const SLOT_ICONS: Record<string, string> = {
+  weapon: '⚔️', armor: '🧥', helmet: '⛑️', boots: '👢', amulet: '📿',
+};
+
+const PlayerPanel: React.FC<Props> = ({ player, onOpenShop }) => {
+  const expPct = ((player.exp / player.expToNext) * 100).toFixed(1);
+  const eqBonus = getEquipmentBonuses(player);
+
+  return (
+    <div className="player-panel glass-card">
+      <div className="vocation-badge">🥋 {player.vocation}</div>
+
+      <div className="char-header">
+        <div className="char-avatar">🧘</div>
+        <div className="char-info">
+          <div className="char-name">{player.name}</div>
+          <div className="char-level">Level <span>{player.level}</span></div>
+        </div>
+      </div>
+
+      {/* Vitals */}
+      <div>
+        <div className="section-label">Vitals</div>
+        <div className="vitals-group">
+          <div className="vital-row">
+            <div className="vital-label-row">
+              <div className="vital-label"><span className="vital-icon hp" />Hit Points</div>
+              <div className="vital-value">{player.hp} / {player.maxHp}</div>
+            </div>
+            <ProgressBar value={player.hp} max={player.maxHp} className="hp" />
+          </div>
+          <div className="vital-row">
+            <div className="vital-label-row">
+              <div className="vital-label"><span className="vital-icon mana" />Mana</div>
+              <div className="vital-value">{player.mana} / {player.maxMana}</div>
+            </div>
+            <ProgressBar value={player.mana} max={player.maxMana} className="mana" />
+          </div>
+        </div>
+      </div>
+
+      {/* EXP */}
+      <div className="exp-section">
+        <div className="exp-label-row">
+          <span className="exp-label">Experience</span>
+          <span className="exp-pct">{expPct}%</span>
+        </div>
+        <ProgressBar value={player.exp} max={player.expToNext} className="exp" />
+      </div>
+
+      {/* Stats */}
+      <div>
+        <div className="section-label">Base Stats</div>
+        <div className="stats-grid">
+          <div className="stat-chip">
+            <div className="stat-chip-value">
+              {player.baseMinDmg + Math.floor(player.skills.fist / 5) + (eqBonus.minDmg ?? 0)}
+            </div>
+            <div className="stat-chip-label">Min Dmg</div>
+          </div>
+          <div className="stat-chip">
+            <div className="stat-chip-value">
+              {player.baseMaxDmg + Math.floor(player.skills.fist / 5) + (eqBonus.maxDmg ?? 0)}
+            </div>
+            <div className="stat-chip-label">Max Dmg</div>
+          </div>
+          <div className="stat-chip">
+            <div className="stat-chip-value">{player.maxHp + (eqBonus.maxHp ?? 0)}</div>
+            <div className="stat-chip-label">Max HP</div>
+          </div>
+          <div className="stat-chip">
+            <div className="stat-chip-value">{eqBonus.defense ?? 0}</div>
+            <div className="stat-chip-label">Defense</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Skills */}
+      <div>
+        <div className="section-label">Skills</div>
+        <div className="skills-list">
+          {[
+            { label: '👊 Fist Fighting', level: player.skills.fist, prog: player.skills.fistProgress },
+            { label: '🛡️ Shielding',    level: player.skills.shielding, prog: player.skills.shieldingProgress },
+            { label: '🔮 Magic Level',  level: player.skills.magicLevel, prog: player.skills.magicLevelProgress },
+          ].map(sk => (
+            <div className="skill-row" key={sk.label}>
+              <div className="skill-row-header">
+                <div className="skill-name">{sk.label}</div>
+                <div className="skill-level-badge">{sk.level}</div>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div style={{ flex: 1 }}>
+                  <ProgressBar value={sk.prog} max={100} className="skill" />
+                </div>
+                <div className="skill-pct">{sk.prog.toFixed(1)}%</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Equipment */}
+      <div>
+        <div className="section-label" style={{ display: 'flex', justifyContent: 'space-between' }}>
+          <span>Equipment</span>
+          <button
+            className="open-shop-btn"
+            onClick={onOpenShop}
+            id="btn-open-shop"
+          >🏪 Shop</button>
+        </div>
+        <div className="equipment-slots">
+          {(Object.entries(player.equipment) as [string, string | null][]).map(([slot, itemId]) => {
+            const item = itemId ? SHOP_ITEMS_BY_ID[itemId] : null;
+            return (
+              <div className="equip-slot" key={slot} onClick={onOpenShop} title={item?.name ?? `Empty ${slot}`}>
+                <div className="equip-slot-icon">{item ? item.emoji : SLOT_ICONS[slot]}</div>
+                <div className="equip-slot-info">
+                  <div className="equip-slot-name">{item ? item.name : `— ${slot.charAt(0).toUpperCase() + slot.slice(1)}`}</div>
+                  {item && (
+                    <div className="equip-slot-bonus">
+                      {[
+                        item.bonus.minDmg ? `+${item.bonus.minDmg}/${item.bonus.maxDmg}dmg` : '',
+                        item.bonus.defense ? `-${item.bonus.defense}def` : '',
+                        item.bonus.maxHp ? `+${item.bonus.maxHp}hp` : '',
+                        item.bonus.maxMana ? `+${item.bonus.maxMana}mp` : '',
+                      ].filter(Boolean).join(' ')}
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Gold */}
+      <div className="gold-row">
+        <div className="gold-icon">🪙</div>
+        <div className="gold-label">Gold</div>
+        <div className="gold-value">{player.gold.toLocaleString()}</div>
+      </div>
+    </div>
+  );
+};
+
+export default PlayerPanel;

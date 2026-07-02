@@ -1,0 +1,149 @@
+/* ============================================================
+   IDLE TIBIA — Global Design System
+   Dark fantasy MMORPG aesthetic with glassmorphism
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── CSS Custom Properties ──────────────────────────────────── */
+:root {
+  /* Palette */
+  --bg-void:       #07090f;
+  --bg-deep:       #0d1117;
+  --bg-base:       #07090f;
+  --bg-panel:      #111827;
+  --bg-card:       #1a2236;
+  --bg-card-hover: #1f2b40;
+  --border-dim:    rgba(99, 102, 241, 0.12);
+  --border-glow:   rgba(99, 102, 241, 0.45);
+
+  --indigo-400:  #818cf8;
+  --indigo-500:  #6366f1;
+  --indigo-600:  #4f46e5;
+  --violet-400:  #a78bfa;
+  --violet-500:  #8b5cf6;
+  --amber-400:   #fbbf24;
+  --amber-500:   #f59e0b;
+  --red-400:     #f87171;
+  --red-500:     #ef4444;
+  --emerald-400: #34d399;
+  --emerald-500: #10b981;
+  --cyan-400:    #22d3ee;
+  --sky-400:     #38bdf8;
+  --pink-400:    #f472b6;
+
+  --text-primary:   #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted:     #475569;
+  --text-gold:      #fbbf24;
+
+  /* Glow effects */
+  --glow-indigo:  0 0 20px rgba(99, 102, 241, 0.35);
+  --glow-violet:  0 0 20px rgba(139, 92, 246, 0.35);
+  --glow-red:     0 0 20px rgba(239, 68, 68, 0.35);
+  --glow-emerald: 0 0 20px rgba(16, 185, 129, 0.35);
+  --glow-amber:   0 0 20px rgba(245, 158, 11, 0.35);
+
+  /* Typography */
+  --font-display: 'Cinzel', serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+}
+
+/* ── Reset & Base ───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  min-height: 100vh;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-void);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Animated background ────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 20%, rgba(99,102,241,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(139,92,246,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 50% 50%, rgba(245,158,11,0.03) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb {
+  background: var(--indigo-600);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--indigo-500); }
+
+/* ── Utility: glass card ────────────────────────────────────── */
+.glass-card {
+  background: rgba(17, 24, 39, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--border-glow);
+}
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-4px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes double-hit-flash {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}

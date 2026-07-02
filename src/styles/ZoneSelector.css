@@ -1,0 +1,138 @@
+/* ============================================================
+   ZONE SELECTOR
+   ============================================================ */
+
+.zone-selector-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zone-selector-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zone-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .zone-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+.zone-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-dim);
+  background: rgba(255,255,255,0.02);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  overflow: hidden;
+}
+
+.zone-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--zone-gradient, transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.zone-card:hover::before { opacity: 1; }
+.zone-card.active::before { opacity: 1; }
+
+.zone-card:hover {
+  border-color: var(--zone-color, var(--border-glow));
+  transform: translateY(-2px);
+}
+
+.zone-card.active {
+  border-color: var(--zone-color, var(--indigo-500));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--zone-color, var(--indigo-500)) 40%, transparent);
+}
+
+.zone-card.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.6);
+}
+
+.zone-card.locked:hover {
+  transform: none;
+  border-color: var(--border-dim);
+}
+
+.zone-card-emoji { font-size: 22px; line-height: 1; }
+
+.zone-card-name {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.zone-card-req {
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.zone-lock-icon {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+/* Monster pills inside zone */
+.zone-monster-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.monster-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--border-dim);
+  background: rgba(255,255,255,0.03);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-secondary);
+}
+
+.monster-pill:hover {
+  background: rgba(99,102,241,0.1);
+  border-color: var(--border-glow);
+  color: var(--indigo-400);
+}
+
+.monster-pill.active {
+  background: linear-gradient(90deg, rgba(99,102,241,0.2), rgba(139,92,246,0.15));
+  border-color: var(--indigo-500);
+  color: var(--indigo-400);
+}
+
+.monster-pill-sprite { font-size: 14px; }
