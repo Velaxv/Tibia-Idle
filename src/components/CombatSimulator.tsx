@@ -120,8 +120,11 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
     setLootHistory(save.lootHistory || []);
     setSessionTime(save.sessionTime || 0);
     setTotalGoldEarned(save.totalGoldEarned || 0);
-    setCurrentZoneId(save.currentZoneId || 'rotworms_darashia');
-    setCurrentMonsterId(save.currentMonsterId || 'rotworm_liberty');
+    const loadedZoneId = save.currentZoneId && ZONES[save.currentZoneId] ? save.currentZoneId : 'rotworms_darashia';
+    const loadedMonsterId = save.currentMonsterId && MONSTERS[save.currentMonsterId] ? save.currentMonsterId : 'rotworm_liberty';
+
+    setCurrentZoneId(loadedZoneId);
+    setCurrentMonsterId(loadedMonsterId);
     setPrestige(save.prestige || INITIAL_PRESTIGE_STATE);
     setBestiary(save.bestiary || buildInitialBestiary());
     
@@ -129,7 +132,7 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
       setAchievements(save.achievements);
     }
 
-    const savedMonster = MONSTERS[save.currentMonsterId || 'rotworm_liberty'];
+    const savedMonster = MONSTERS[loadedMonsterId];
     if (savedMonster) setMonster({ ...savedMonster });
 
     addToast('💾 Save loaded!', 'info');
