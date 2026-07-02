@@ -91,7 +91,7 @@ export const MONSTERS: Record<string, Monster> = {
     ],
   },
   rotworm_liberty: {
-    id: 'rotworm_liberty', name: 'Rotworm', sprite: '🪱',
+    id: 'rotworm_liberty', name: 'Rotworm', sprite: '/sprites/rotworm_liberty.gif',
     hp: 35, maxHp: 35, minDmg: 2, maxDmg: 6,
     expReward: 15, respawnSec: 2, color: '#f59e0b', zoneId: 'rotworms_darashia',
     lootTable: [
@@ -101,19 +101,19 @@ export const MONSTERS: Record<string, Monster> = {
     ],
   },
   carrion_worm: {
-    id: 'carrion_worm', name: 'Carrion Worm', sprite: '🐛',
+    id: 'carrion_worm', name: 'Carrion Worm', sprite: '/sprites/carrion_worm.gif',
     hp: 55, maxHp: 55, minDmg: 4, maxDmg: 10,
     expReward: 25, respawnSec: 2, color: '#10b981', zoneId: 'rotworms_darashia',
     lootTable: [
       { name: 'gold coin',  chance: 1.0, gold: 8,  sellValue: 0, rarity: 'common'   },
       { name: 'meat',       chance: 0.5, gold: 0,  sellValue: 8, rarity: 'common'   },
-      { name: 'carrion fang', chance: 0.15, gold: 0, sellValue: 25, rarity: 'uncommon' },
+      { name: 'carrion worm fang', chance: 0.15, gold: 0, sellValue: 25, rarity: 'uncommon' },
     ],
   },
 
   // ── Zone 2: Dark Forest ──────────────────────────────────────
   rotworm: {
-    id: 'rotworm', name: 'Rotworm', sprite: '🪱',
+    id: 'rotworm', name: 'Rotworm', sprite: '/sprites/rotworm.gif',
     hp: 65, maxHp: 65, minDmg: 8, maxDmg: 20,
     expReward: 40, respawnSec: 2, color: '#ef4444', zoneId: 'forest',
     lootTable: [
@@ -236,6 +236,7 @@ export const ZONES: Record<string, Zone> = {
     monsterIds: ['rotworm_liberty', 'carrion_worm'],
     color: '#f59e0b',
     bgGradient: 'radial-gradient(ellipse at top, rgba(245,158,11,0.12) 0%, transparent 60%)',
+    bgImage: '/zones/rotworms_darashia.png',
   },
   forest: {
     id: 'forest',

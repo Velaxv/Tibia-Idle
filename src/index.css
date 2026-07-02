@@ -81,10 +81,10 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background:
-    radial-gradient(ellipse 80% 50% at 20% 20%, rgba(99,102,241,0.08) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(139,92,246,0.06) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 60% at 50% 50%, rgba(245,158,11,0.03) 0%, transparent 70%);
+  background: 
+    linear-gradient(rgba(7, 9, 15, 0.88), rgba(7, 9, 15, 0.88)),
+    url('/ui/background.png') no-repeat center center fixed;
+  background-size: cover;
   pointer-events: none;
   z-index: 0;
 }

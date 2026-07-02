@@ -98,6 +98,7 @@ export interface Zone {
   monsterIds: string[];
   color: string;
   bgGradient: string;
+  bgImage?: string;
 }
 
 // ── Combat Log ───────────────────────────────────────────────

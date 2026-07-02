@@ -8,6 +8,14 @@ import type { PrestigeState } from '../types/prestige';
 import { PRESTIGE_LEVEL_REQ } from '../constants/gameData';
 import '../styles/RightPanel.css';
 
+const ITEM_IMAGES: Record<string, string> = {
+  'gold coin': '/items/gold_coin.gif',
+  'cheese': '/items/cheese.gif',
+  'meat': '/items/meat.gif',
+  'carrion worm fang': '/items/carrion_worm_fang.gif',
+  'carrion fang': '/items/carrion_worm_fang.gif',
+};
+
 const RARITY_COLORS = {
   common:   'var(--text-muted)',
   uncommon: 'var(--indigo-400)',
@@ -116,15 +124,28 @@ const RightPanel: React.FC<Props> = ({
               <span className="loot-entry-icon">{entry.sold ? '✅' : '🪤'}</span>
               <span className="loot-entry-text">
                 {entry.items.length > 0
-                  ? entry.items.map(i => (
-                    <span key={i.name} style={{ color: RARITY_COLORS[i.rarity], marginRight: 4 }}>
-                      {RARITY_DOTS[i.rarity]} {i.name}
-                    </span>
-                  ))
+                  ? entry.items.map(i => {
+                      const imgUrl = ITEM_IMAGES[i.name.toLowerCase()];
+                      return (
+                        <span key={i.name} style={{ color: RARITY_COLORS[i.rarity], marginRight: 6, display: 'inline-flex', alignItems: 'center' }}>
+                          {imgUrl ? (
+                            <img src={imgUrl} alt={i.name} style={{ width: 14, height: 14, marginRight: 2, imageRendering: 'pixelated' }} />
+                          ) : (
+                            <span style={{ marginRight: 2 }}>{RARITY_DOTS[i.rarity]}</span>
+                          )}
+                          {i.name}
+                        </span>
+                      );
+                    })
                   : 'nothing'
                 }
               </span>
-              {entry.gold > 0 && <span className="loot-entry-gold">+{entry.gold}g</span>}
+              {entry.gold > 0 && (
+                <span className="loot-entry-gold" style={{ display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
+                  +{entry.gold}
+                  <img src="/items/gold_coin.gif" alt="g" style={{ width: 12, height: 12, imageRendering: 'pixelated' }} />
+                </span>
+              )}
             </div>
           ))}
         </div>

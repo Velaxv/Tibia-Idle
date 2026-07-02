@@ -3,6 +3,7 @@
 // ============================================================
 import React, { useRef, useEffect } from 'react';
 import type { Monster, CombatLogEntry } from '../types/game';
+import { ZONES } from '../constants/gameData';
 import ZoneSelector from './ZoneSelector';
 import FloatingNumbers from './FloatingNumbers';
 import type { FloatEvent } from './FloatingNumbers';
@@ -48,6 +49,17 @@ const CombatArena: React.FC<Props> = ({
     if (logRef.current) logRef.current.scrollTop = 0;
   }, [combatLog]);
 
+  const currentZone = ZONES[currentZoneId];
+  const cardStyle: React.CSSProperties = {
+    '--monster-glow': monster.color + '22',
+  } as React.CSSProperties;
+
+  if (currentZone?.bgImage) {
+    cardStyle.backgroundImage = `linear-gradient(rgba(17, 24, 39, 0.88), rgba(17, 24, 39, 0.88)), url(${currentZone.bgImage})`;
+    cardStyle.backgroundSize = 'cover';
+    cardStyle.backgroundPosition = 'center';
+  }
+
   return (
     <div className="arena-column">
       {/* ── Zone selector ── */}
@@ -64,7 +76,7 @@ const CombatArena: React.FC<Props> = ({
       {/* ── Monster card ── */}
       <div
         className="monster-card glass-card"
-        style={{ '--monster-glow': monster.color + '22' } as React.CSSProperties}
+        style={cardStyle}
       >
         {/* Floating numbers overlay */}
         <FloatingNumbers events={floatEvents} />
@@ -72,7 +84,7 @@ const CombatArena: React.FC<Props> = ({
         <div className="monster-header">
           <div className="monster-title-group">
             <div className="monster-name">{monster.name}</div>
-            <div className="monster-sub">Target · {monster.zoneId}</div>
+            <div className="monster-sub">Target · {currentZone?.name || monster.zoneId}</div>
           </div>
           <div
             className={`monster-sprite ${isDying ? 'dying' : ''}`}
