@@ -23,7 +23,7 @@ function ProgressBar({ value, max, className }: { value: number; max: number; cl
 }
 
 const SLOT_ICONS: Record<string, string> = {
-  weapon: '⚔️', armor: '🧥', helmet: '⛑️', boots: '👢', amulet: '📿',
+  weapon: '⚔️', shield: '🛡️', armor: '🧥', helmet: '⛑️', boots: '👢', amulet: '📿',
 };
 
 const PlayerPanel: React.FC<Props> = ({ player, onOpenShop }) => {

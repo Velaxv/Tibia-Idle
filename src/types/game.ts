@@ -30,6 +30,7 @@ export const DEFAULT_SKILLS: Skills = {
 // ── Equipment ────────────────────────────────────────────────
 export interface Equipment {
   weapon:  string | null;
+  shield:  string | null;
   armor:   string | null;
   helmet:  string | null;
   boots:   string | null;

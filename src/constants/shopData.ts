@@ -62,6 +62,26 @@ export const SHOP_ITEMS: ShopItem[] = [
     description: '+10/+18 damage. Forged in hellfire.',
   },
 
+  // ── Shields ──────────────────────────────────────────────────
+  {
+    id: 'dwarven_shield', name: 'Dwarven Shield', slot: 'shield',
+    price: 100, levelReq: 1, tier: 1, emoji: '🛡️',
+    bonus: { defense: 4 },
+    description: '-4 incoming damage. A heavy dwarven shield.',
+  },
+  {
+    id: 'guardian_shield', name: 'Guardian Shield', slot: 'shield',
+    price: 320, levelReq: 8, tier: 2, emoji: '🛡️',
+    bonus: { defense: 9, maxHp: 20 },
+    description: '-9 incoming damage. +20 Max HP.',
+  },
+  {
+    id: 'dragon_shield', name: 'Dragon Shield', slot: 'shield',
+    price: 750, levelReq: 15, tier: 3, emoji: '🛡️',
+    bonus: { defense: 16, maxHp: 45, maxMana: 15 },
+    description: '-16 dmg. +45 HP. +15 Mana. Forged from dragon scales.',
+  },
+
   // ── Armor ────────────────────────────────────────────────────
   {
     id: 'leather_armor', name: 'Leather Armor', slot: 'armor',

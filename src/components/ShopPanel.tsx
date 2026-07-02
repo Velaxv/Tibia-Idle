@@ -10,6 +10,7 @@ import '../styles/ShopPanel.css';
 
 const SLOT_LABELS: Record<EquipmentSlot, string> = {
   weapon: '⚔️ Weapon',
+  shield: '🛡️ Shield',
   armor:  '🧥 Armor',
   helmet: '⛑️ Helmet',
   boots:  '👢 Boots',

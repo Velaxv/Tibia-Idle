@@ -47,7 +47,7 @@ export const INITIAL_PLAYER: Player = {
     shielding: 10, shieldingProgress: 0,
     magicLevel: 1, magicLevelProgress: 0,
   },
-  equipment: { weapon: null, armor: null, helmet: null, boots: null, amulet: null },
+  equipment: { weapon: null, shield: null, armor: null, helmet: null, boots: null, amulet: null },
   baseMinDmg: 5,
   baseMaxDmg: 12,
   soulPoints: 0,

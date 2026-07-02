@@ -7,7 +7,7 @@ import type { VocationDef, Vocation } from '../types/vocations';
 import { DEFAULT_SKILLS } from '../types/game';
 import { expToNextLevel } from './gameData';
 
-const BASE_EQUIP: Equipment = { weapon: null, armor: null, helmet: null, boots: null, amulet: null };
+const BASE_EQUIP: Equipment = { weapon: null, shield: null, armor: null, helmet: null, boots: null, amulet: null };
 
 function makePlayer(overrides: Partial<Player>): Omit<Player, 'name' | 'vocation'> {
   return {

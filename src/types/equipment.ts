@@ -11,7 +11,7 @@ export interface EquipmentBonus {
   manaRegen?: number; // extra mana per tick
 }
 
-export type EquipmentSlot = 'weapon' | 'armor' | 'helmet' | 'boots' | 'amulet';
+export type EquipmentSlot = 'weapon' | 'shield' | 'armor' | 'helmet' | 'boots' | 'amulet';
 
 export interface ShopItem {
   id: string;
