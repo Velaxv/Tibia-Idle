@@ -83,6 +83,11 @@ export function loadGame(): { save: SaveData | null, offlineReport: any } {
       }
     }
 
+    // Unconditional equipment shield migration
+    if (save.player?.equipment && save.player.equipment.shield === undefined) {
+      save.player.equipment.shield = null;
+    }
+
     let offlineReport = null;
 
     // Calculate offline progress
