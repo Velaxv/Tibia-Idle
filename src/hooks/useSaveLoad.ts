@@ -82,9 +82,20 @@ export function loadGame(): { save: SaveData | null, offlineReport: any } {
         save.player.spellCooldowns = {};
       }
       if (save.player.supplies === undefined) {
-        save.player.supplies = { healthPotion: 0, manaPotion: 0, meat: 0, ham: 0 };
+        save.player.supplies = { healthPotion: 0, manaPotion: 0, meat: 0, ham: 0, blankRune: 0, hmmRune: 0, gfbRune: 0, sdRune: 0 };
         save.player.foodTicksRemaining = 0;
         save.player.foodRegenBonus = 0;
+      } else {
+        if (save.player.supplies.blankRune === undefined) save.player.supplies.blankRune = 0;
+        if (save.player.supplies.hmmRune === undefined) save.player.supplies.hmmRune = 0;
+        if (save.player.supplies.gfbRune === undefined) save.player.supplies.gfbRune = 0;
+        if (save.player.supplies.sdRune === undefined) save.player.supplies.sdRune = 0;
+      }
+      if (save.player.activeRuneId === undefined) {
+        save.player.activeRuneId = null;
+      }
+      if (save.player.runeCooldown === undefined) {
+        save.player.runeCooldown = 0;
       }
       if (!save.player.vocation) {
         save.player.vocation = 'Monk';

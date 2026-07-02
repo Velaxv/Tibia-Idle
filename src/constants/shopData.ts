@@ -178,7 +178,11 @@ export const SUPPLY_ITEMS: SupplyItem[] = [
   { id: 'healthPotion', name: 'Health Potion', price: 20, emoji: '🧪', description: 'Restores 60 HP. Automatically consumed when HP drops below 35%.' },
   { id: 'manaPotion', name: 'Mana Potion', price: 20, emoji: '🧪', description: 'Restores 40 Mana. Automatically consumed when Mana drops below 20%.' },
   { id: 'meat', name: 'Meat', price: 10, emoji: '🍖', description: 'Restores +2 HP/Mana per tick for 20s. Automatically consumed when hungry.' },
-  { id: 'ham', name: 'Ham', price: 22, emoji: '🥩', description: 'Restores +4 HP/Mana per tick for 30s. Automatically consumed when hungry.' }
+  { id: 'ham', name: 'Ham', price: 22, emoji: '🥩', description: 'Restores +4 HP/Mana per tick for 30s. Automatically consumed when hungry.' },
+  { id: 'blankRune', name: 'Blank Rune', price: 10, emoji: '⚪', description: 'Required by Sorcerers and Druids to conjure runes. Consumed during crafting.' },
+  { id: 'hmmRune', name: 'HMM Rune', price: 35, emoji: '🟣', description: 'Deals 25-45 energy damage in combat. Requires level 12 to throw.' },
+  { id: 'gfbRune', name: 'GFB Rune', price: 65, emoji: '🟠', description: 'Deals 40-75 fire damage in combat. Requires level 18 to throw.' },
+  { id: 'sdRune', name: 'SD Rune', price: 150, emoji: '⚫', description: 'Deals 80-140 death damage in combat. Requires level 25 to throw.' }
 ];
 
 export const SUPPLY_ITEMS_BY_ID: Record<string, SupplyItem> =

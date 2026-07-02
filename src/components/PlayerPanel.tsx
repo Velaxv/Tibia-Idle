@@ -137,6 +137,22 @@ const PlayerPanel: React.FC<Props> = ({ player, onOpenShop }) => {
             <span className="supply-icon">🥩</span>
             <span className="supply-count">{player.supplies?.ham ?? 0}</span>
           </div>
+          <div className="supply-item-chip" title="Blank Runes">
+            <span className="supply-icon">⚪</span>
+            <span className="supply-count">{player.supplies?.blankRune ?? 0}</span>
+          </div>
+          <div className="supply-item-chip" title="HMM Runes">
+            <span className="supply-icon">🟣</span>
+            <span className="supply-count">{player.supplies?.hmmRune ?? 0}</span>
+          </div>
+          <div className="supply-item-chip" title="GFB Runes">
+            <span className="supply-icon">🟠</span>
+            <span className="supply-count">{player.supplies?.gfbRune ?? 0}</span>
+          </div>
+          <div className="supply-item-chip" title="SD Runes">
+            <span className="supply-icon">⚫</span>
+            <span className="supply-count">{player.supplies?.sdRune ?? 0}</span>
+          </div>
         </div>
       </div>
 

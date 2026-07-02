@@ -55,9 +55,11 @@ export const INITIAL_PLAYER: Player = {
   activeMantraId: null,
   mantraTicksRemaining: 0,
   spellCooldowns: {},
-  supplies: { healthPotion: 0, manaPotion: 0, meat: 0, ham: 0 },
+  supplies: { healthPotion: 0, manaPotion: 0, meat: 0, ham: 0, blankRune: 0, hmmRune: 0, gfbRune: 0, sdRune: 0 },
   foodTicksRemaining: 0,
   foodRegenBonus: 0,
+  activeRuneId: null,
+  runeCooldown: 0,
 };
 
 // ── Monsters ──────────────────────────────────────────────────

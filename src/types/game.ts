@@ -68,9 +68,16 @@ export interface Player {
     manaPotion: number;
     meat: number;
     ham: number;
+    blankRune: number;
+    hmmRune: number;
+    gfbRune: number;
+    sdRune: number;
   };
   foodTicksRemaining: number;
   foodRegenBonus: number;
+  // Active Rune (Etapa 5 - Runas)
+  activeRuneId: string | null;
+  runeCooldown: number;
 }
 
 // ── Loot ────────────────────────────────────────────────────

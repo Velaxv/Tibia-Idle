@@ -23,6 +23,7 @@ import { buildInitialBestiary, processBestiaryKill } from '../engine/bestiary';
 import { saveGame, loadGame, resetGame } from '../hooks/useSaveLoad';
 import { useToasts } from '../hooks/useToasts';
 import { MANTRA_DEFS_BY_ID } from '../constants/mantrasData';
+import { RUNES_BY_ID } from '../constants/runesData';
 
 import PlayerPanel   from './PlayerPanel';
 import CombatArena   from './CombatArena';
@@ -460,6 +461,17 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
     }]));
   }, [player.soulPoints, addToast]);
 
+  // ── Select Rune (Etapa 5 - Runas) ────────────────────────────
+  const handleSelectRune = useCallback((runeId: string | null) => {
+    setPlayer(prev => ({ ...prev, activeRuneId: runeId }));
+    if (runeId) {
+      const rune = RUNES_BY_ID[runeId];
+      addToast(`✨ Active Rune set: ${rune?.name.split(' (')[0]}!`, 'info');
+    } else {
+      addToast(`✨ Active Rune cleared.`, 'info');
+    }
+  }, [addToast]);
+
   // ── Prestige ─────────────────────────────────────────────────
   const handlePrestige = useCallback(() => {
     const newPrestige: PrestigeState = {
@@ -552,6 +564,7 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
           onSelectZone={handleSelectZone}
           onSelectMonster={handleSelectMonster}
           onActivateMantra={handleActivateMantra}
+          onSelectRune={handleSelectRune}
         />
         <RightPanel
           player={player}

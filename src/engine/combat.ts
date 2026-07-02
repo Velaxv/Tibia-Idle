@@ -12,6 +12,7 @@ import { VOCATIONS_CONFIG, getPlayerPrimarySkillKey } from '../constants/vocatio
 import { MANTRA_DEFS_BY_ID } from '../constants/mantrasData';
 import { CHARM_DEFS_BY_ID } from '../constants/bestiaryData';
 import { SPELLS_BY_ID } from '../constants/spellsData';
+import { RUNES_BY_ID } from '../constants/runesData';
 import { getAssignedCharm } from './bestiary';
 import {
   FIST_PROGRESS_PER_HIT,
@@ -117,6 +118,7 @@ export function resolveCombatTick(
     soulPoints, activeMantraId, mantraTicksRemaining, spellCooldowns
   } = player;
   const skills = { ...player.skills };
+  const newSupplies = { ...player.supplies };
   
   let monsterHp = monster.hp;
   let monsterDied = false;
@@ -156,6 +158,29 @@ export function resolveCombatTick(
     if (charm.id === 'dodge') charmDodgeChance = 0.10;
   }
 
+  let totalDmgDealtThisTurn = 0;
+
+  // ── Active Rune usage check (Etapa 5 - Runas) ──
+  let runeCooldown = player.runeCooldown;
+  if (runeCooldown > 0) runeCooldown--;
+
+  if (player.activeRuneId && runeCooldown === 0 && playerHp > 0 && monsterHp > 0) {
+    const rune = RUNES_BY_ID[player.activeRuneId];
+    const count = newSupplies[player.activeRuneId as keyof typeof newSupplies] ?? 0;
+    if (rune && count > 0 && player.level >= rune.levelReq) {
+      newSupplies[player.activeRuneId as keyof typeof newSupplies] = count - 1;
+      runeCooldown = rune.cooldownTicks;
+
+      let runeDmg = rand(rune.dmgMin, rune.dmgMax);
+      runeDmg = Math.floor(runeDmg * mantraDmgMult * charmDmgMult);
+
+      monsterHp = Math.max(0, monsterHp - runeDmg);
+      damageDealt.push(runeDmg);
+      totalDmgDealtThisTurn += runeDmg;
+      entries.push(logEntry(`✨ You throw a ${rune.name}! It deals ${runeDmg} damage to a ${monster.name.toLowerCase()}.`, 'special'));
+    }
+  }
+
   // ── 1. Vocation Specials & Player Attack ─────────────────────
   let attackCount = 1;
   let isSpecial = false;
@@ -182,7 +207,7 @@ export function resolveCombatTick(
     }
   }
 
-  let totalDmgDealtThisTurn = 0;
+
 
   for (let i = 0; i < attackCount; i++) {
     if (monsterHp <= 0) break;
@@ -337,7 +362,6 @@ export function resolveCombatTick(
   const maxMana = baseMaxMana + (eqBonus.maxMana ?? 0);
 
   // ── Potion Auto-Use (Etapa 5 - Suprimentos) ──
-  const newSupplies = { ...player.supplies };
   
   if (playerHp / maxHp <= 0.35 && newSupplies.healthPotion > 0) {
     newSupplies.healthPotion--;
@@ -439,6 +463,41 @@ export function resolveCombatTick(
     }
   }
 
+  // ── Rune Conjuring (Sorcerers and Druids) (Etapa 5 - Runas) ──
+  if ((player.vocation === 'Sorcerer' || player.vocation === 'Druid') && newSupplies.blankRune > 0) {
+    let conjureRuneId: string | null = null;
+    let manaCost = 0;
+    let soulCost = 0;
+    let spellText = '';
+
+    if (level >= 25) {
+      conjureRuneId = 'sdRune';
+      manaCost = 220;
+      soulCost = 3;
+      spellText = 'Adori Vita Vis';
+    } else if (level >= 18) {
+      conjureRuneId = 'gfbRune';
+      manaCost = 120;
+      soulCost = 2;
+      spellText = 'Adori Mas Flam';
+    } else if (level >= 12) {
+      conjureRuneId = 'hmmRune';
+      manaCost = 70;
+      soulCost = 1;
+      spellText = 'Adori Vis';
+    }
+
+    if (conjureRuneId && playerMana >= manaCost && soulPoints >= soulCost) {
+      playerMana -= manaCost;
+      soulPoints -= soulCost;
+      newSupplies.blankRune--;
+      newSupplies[conjureRuneId as keyof typeof newSupplies] = (newSupplies[conjureRuneId as keyof typeof newSupplies] ?? 0) + 1;
+
+      const runeName = conjureRuneId === 'sdRune' ? 'Sudden Death Rune (SD)' : conjureRuneId === 'gfbRune' ? 'Great Fireball Rune (GFB)' : 'Heavy Magic Missile Rune (HMM)';
+      entries.push(logEntry(`✨ You speak: "${spellText}" and conjure a ${runeName}!`, 'special'));
+    }
+  }
+
   // Tick mantra
   if (mantraTicksRemaining > 0) {
     mantraTicksRemaining--;
@@ -453,7 +512,9 @@ export function resolveCombatTick(
     spellCooldowns: newCooldowns,
     supplies: newSupplies,
     foodTicksRemaining: foodTicks,
-    foodRegenBonus: foodRegen
+    foodRegenBonus: foodRegen,
+    activeRuneId: player.activeRuneId,
+    runeCooldown: runeCooldown
   };
 
   return { playerDelta, monsterHp, newEntries: entries, monsterDied, lootGold, lootItems, damageDealt, healAmount };

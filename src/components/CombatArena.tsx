@@ -36,13 +36,14 @@ interface Props {
   onSelectZone: (zoneId: string) => void;
   onSelectMonster: (monsterId: string) => void;
   onActivateMantra: (mantraId: string) => void;
+  onSelectRune: (runeId: string | null) => void;
 }
 
 const CombatArena: React.FC<Props> = ({
   player, monster, combatLog, isRunning, totalKills,
   currentZoneId, currentMonsterId, playerLevel,
   floatEvents,
-  onToggleCombat, onSelectZone, onSelectMonster, onActivateMantra,
+  onToggleCombat, onSelectZone, onSelectMonster, onActivateMantra, onSelectRune,
 }) => {
   const logRef = useRef<HTMLDivElement>(null);
   const hpPct  = monster.maxHp > 0 ? monster.hp / monster.maxHp : 0;
@@ -151,7 +152,7 @@ const CombatArena: React.FC<Props> = ({
       </div>
 
       {/* ── Spellbook & Mantras ── */}
-      <SpellsPanel player={player} onActivateMantra={onActivateMantra} />
+      <SpellsPanel player={player} onActivateMantra={onActivateMantra} onSelectRune={onSelectRune} />
 
       {/* ── Combat Log ── */}
       <div className="combat-log-card glass-card">
