@@ -31,7 +31,7 @@ const VocationSelectionModal: React.FC<VocationSelectionModalProps> = ({ playerN
                 onClick={() => setSelectedVocation(voc)}
                 style={{
                   ...styles.card,
-                  borderColor: isSelected ? def.color : 'var(--border-color)',
+                  borderColor: isSelected ? def.color : 'var(--border-dim)',
                   background: isSelected ? def.gradient : 'var(--bg-base)',
                 }}
               >
@@ -85,7 +85,7 @@ const styles = {
   },
   modal: {
     background: 'var(--bg-panel)',
-    border: '2px solid var(--accent-color)',
+    border: '2px solid var(--border-glow)',
     borderRadius: '12px',
     padding: '2rem',
     width: '90%',
@@ -107,7 +107,7 @@ const styles = {
   card: {
     padding: '1rem',
     borderRadius: '8px',
-    border: '2px solid',
+    border: '2px solid var(--border-dim)',
     cursor: 'pointer',
     transition: 'all 0.2s',
     display: 'flex',

@@ -78,6 +78,9 @@ export function loadGame(): { save: SaveData | null, offlineReport: any } {
         save.player.activeMantraId = null;
         save.player.mantraTicksRemaining = 0;
       }
+      if (save.player.spellCooldowns === undefined) {
+        save.player.spellCooldowns = {};
+      }
       if (!save.player.vocation) {
         save.player.vocation = 'Monk';
       }

@@ -31,6 +31,30 @@ const PlayerPanel: React.FC<Props> = ({ player, onOpenShop }) => {
   const eqBonus = getEquipmentBonuses(player);
   const vocDef = VOCATIONS_CONFIG[player.vocation];
 
+  const primarySkillKey = vocDef?.primarySkillKey || 'fist';
+  const primarySkillVal = player.skills[primarySkillKey as keyof typeof player.skills] as number;
+  const skillBonus = Math.floor(primarySkillVal / 5);
+  const minDmg = player.baseMinDmg + skillBonus + (eqBonus.minDmg ?? 0);
+  const maxDmg = player.baseMaxDmg + skillBonus + (eqBonus.maxDmg ?? 0);
+
+  // Determine skills to render dynamically
+  const skillsToRender = [
+    { label: '🛡️ Shielding', level: player.skills.shielding, prog: player.skills.shieldingProgress },
+    { label: '🔮 Magic Level', level: player.skills.magicLevel, prog: player.skills.magicLevelProgress },
+  ];
+
+  if (primarySkillKey === 'sword') {
+    skillsToRender.unshift({ label: '🗡️ Sword Fighting', level: player.skills.sword, prog: player.skills.swordProgress });
+  } else if (primarySkillKey === 'axe') {
+    skillsToRender.unshift({ label: '🪓 Axe Fighting', level: player.skills.axe, prog: player.skills.axeProgress });
+  } else if (primarySkillKey === 'club') {
+    skillsToRender.unshift({ label: '🏏 Club Fighting', level: player.skills.club, prog: player.skills.clubProgress });
+  } else if (primarySkillKey === 'distance') {
+    skillsToRender.unshift({ label: '🏹 Distance Fighting', level: player.skills.distance, prog: player.skills.distanceProgress });
+  } else {
+    skillsToRender.unshift({ label: '👊 Fist Fighting', level: player.skills.fist, prog: player.skills.fistProgress });
+  }
+
   return (
     <div className="player-panel glass-card">
       <div className="vocation-badge" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -101,13 +125,13 @@ const PlayerPanel: React.FC<Props> = ({ player, onOpenShop }) => {
         <div className="stats-grid">
           <div className="stat-chip">
             <div className="stat-chip-value">
-              {player.baseMinDmg + Math.floor(player.skills.fist / 5) + (eqBonus.minDmg ?? 0)}
+              {minDmg}
             </div>
             <div className="stat-chip-label">Min Dmg</div>
           </div>
           <div className="stat-chip">
             <div className="stat-chip-value">
-              {player.baseMaxDmg + Math.floor(player.skills.fist / 5) + (eqBonus.maxDmg ?? 0)}
+              {maxDmg}
             </div>
             <div className="stat-chip-label">Max Dmg</div>
           </div>
@@ -126,11 +150,7 @@ const PlayerPanel: React.FC<Props> = ({ player, onOpenShop }) => {
       <div>
         <div className="section-label">Skills</div>
         <div className="skills-list">
-          {[
-            { label: '👊 Fist Fighting', level: player.skills.fist, prog: player.skills.fistProgress },
-            { label: '🛡️ Shielding',    level: player.skills.shielding, prog: player.skills.shieldingProgress },
-            { label: '🔮 Magic Level',  level: player.skills.magicLevel, prog: player.skills.magicLevelProgress },
-          ].map(sk => (
+          {skillsToRender.map(sk => (
             <div className="skill-row" key={sk.label}>
               <div className="skill-row-header">
                 <div className="skill-name">{sk.label}</div>

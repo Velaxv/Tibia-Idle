@@ -51,7 +51,7 @@ const CharacterCreation: React.FC<CharacterCreationProps> = ({ onComplete }) => 
                   }}
                   style={{
                     ...styles.vocCard,
-                    borderColor: isSelected ? def.color : 'var(--border-color)',
+                    borderColor: isSelected ? def.color : 'var(--border-dim)',
                     background: isSelected ? def.gradient : 'var(--bg-base)',
                   }}
                 >
@@ -78,19 +78,19 @@ const CharacterCreation: React.FC<CharacterCreationProps> = ({ onComplete }) => 
               <div style={styles.weaponGrid}>
                 <div 
                   onClick={() => setSelectedKnightWeapon('wooden_sword')}
-                  style={{...styles.weaponBtn, borderColor: selectedKnightWeapon === 'wooden_sword' ? '#ef4444' : 'var(--border-color)'}}
+                  style={{...styles.weaponBtn, borderColor: selectedKnightWeapon === 'wooden_sword' ? '#ef4444' : 'var(--border-dim)'}}
                 >
                   🗡️ Sword
                 </div>
                 <div 
                   onClick={() => setSelectedKnightWeapon('hand_axe')}
-                  style={{...styles.weaponBtn, borderColor: selectedKnightWeapon === 'hand_axe' ? '#ef4444' : 'var(--border-color)'}}
+                  style={{...styles.weaponBtn, borderColor: selectedKnightWeapon === 'hand_axe' ? '#ef4444' : 'var(--border-dim)'}}
                 >
                   🪓 Axe
                 </div>
                 <div 
                   onClick={() => setSelectedKnightWeapon('club')}
-                  style={{...styles.weaponBtn, borderColor: selectedKnightWeapon === 'club' ? '#ef4444' : 'var(--border-color)'}}
+                  style={{...styles.weaponBtn, borderColor: selectedKnightWeapon === 'club' ? '#ef4444' : 'var(--border-dim)'}}
                 >
                   🏏 Club
                 </div>
@@ -126,7 +126,7 @@ const styles = {
   },
   card: {
     background: 'var(--bg-panel)',
-    border: '1px solid var(--border-color)',
+    border: '1px solid var(--border-dim)',
     borderRadius: '12px',
     padding: '3rem',
     width: '100%',
@@ -167,7 +167,7 @@ const styles = {
   },
   input: {
     background: 'var(--bg-base)',
-    border: '1px solid var(--border-color)',
+    border: '1px solid var(--border-dim)',
     color: '#fff',
     padding: '0.75rem 1rem',
     borderRadius: '6px',
@@ -185,7 +185,7 @@ const styles = {
   vocCard: {
     padding: '1rem',
     borderRadius: '8px',
-    border: '2px solid',
+    border: '2px solid var(--border-dim)',
     cursor: 'pointer',
     transition: 'all 0.2s',
     display: 'flex',
@@ -206,7 +206,7 @@ const styles = {
     background: 'rgba(0,0,0,0.2)',
     padding: '1.5rem',
     borderRadius: '8px',
-    border: '1px dashed var(--border-color)',
+    border: '1px dashed var(--border-dim)',
   },
   weaponGrid: {
     display: 'flex',
@@ -216,7 +216,7 @@ const styles = {
   weaponBtn: {
     padding: '0.75rem 1.5rem',
     borderRadius: '6px',
-    border: '2px solid',
+    border: '2px solid var(--border-dim)',
     background: 'var(--bg-base)',
     color: '#e2e8f0',
     cursor: 'pointer',

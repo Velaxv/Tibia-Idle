@@ -55,7 +55,9 @@ export function calculateOfflineProgress(
   const simulatedKills = Math.floor(ticks / 5);
 
   let expGained = simulatedKills * monster.expReward * 0.5; // 50% de eficiência offline
-  let goldGained = simulatedKills * (monster.lootTable[0]?.gold ?? 0) * 0.5; // Assumindo drop base
+  const goldItem = monster.lootTable.find(l => l.name === 'gold coin');
+  const goldBase = goldItem ? goldItem.gold : 0;
+  let goldGained = simulatedKills * goldBase * 0.5; // Assumindo drop base
 
   // Simulação de ganho de skills (bem lento offline)
   const skillsGained = { fist: 0, sword: 0, distance: 0, shielding: 0, magicLevel: 0 };

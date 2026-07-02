@@ -54,6 +54,10 @@
   --radius-md:  10px;
   --radius-lg:  16px;
   --radius-xl:  24px;
+
+  /* Theme accent color */
+  --accent-color: var(--indigo-500);
+  --accent-hover: var(--indigo-600);
 }
 
 /* ── Reset & Base ───────────────────────────────────────────── */
