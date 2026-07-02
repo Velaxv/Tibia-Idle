@@ -124,6 +124,7 @@
 
 .vital-icon.hp    { background: var(--red-500); box-shadow: 0 0 6px var(--red-500); }
 .vital-icon.mana  { background: var(--indigo-500); box-shadow: 0 0 6px var(--indigo-500); }
+.vital-icon.soul  { background: var(--amber-400); box-shadow: 0 0 6px var(--amber-400); }
 
 .vital-value {
   font-family: var(--font-mono);
@@ -159,6 +160,7 @@
 
 .progress-fill.hp   { background: linear-gradient(90deg, var(--red-500), #ff6b6b); }
 .progress-fill.mana { background: linear-gradient(90deg, var(--indigo-600), var(--indigo-400)); }
+.progress-fill.soul { background: linear-gradient(90deg, var(--amber-500), var(--amber-400)); }
 .progress-fill.exp  { background: linear-gradient(90deg, var(--amber-500), var(--amber-400)); }
 .progress-fill.skill { background: linear-gradient(90deg, var(--violet-500), var(--violet-400)); }
 

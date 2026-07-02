@@ -76,6 +76,13 @@ const PlayerPanel: React.FC<Props> = ({ player, onOpenShop }) => {
             </div>
             <ProgressBar value={player.mana} max={player.maxMana} className="mana" />
           </div>
+          <div className="vital-row">
+            <div className="vital-label-row">
+              <div className="vital-label"><span className="vital-icon soul" />Soul Points</div>
+              <div className="vital-value">{player.soulPoints} / {player.maxSoulPoints}</div>
+            </div>
+            <ProgressBar value={player.soulPoints} max={player.maxSoulPoints} className="soul" />
+          </div>
         </div>
       </div>
 

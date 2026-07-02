@@ -5,7 +5,7 @@
 import { useState, useCallback } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 
-export type ToastType = 'level-up' | 'skill-up' | 'achievement' | 'double-hit' | 'prestige' | 'info' | 'sell';
+export type ToastType = 'level-up' | 'skill-up' | 'achievement' | 'double-hit' | 'prestige' | 'info' | 'sell' | 'warning' | 'mantra';
 
 export interface Toast {
   id: string;

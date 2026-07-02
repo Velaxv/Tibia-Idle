@@ -2,11 +2,12 @@
 // CombatArena.tsx v2 — FloatingNumbers, ZoneSelector, dynamic HP
 // ============================================================
 import React, { useRef, useEffect } from 'react';
-import type { Monster, CombatLogEntry } from '../types/game';
+import type { Player, Monster, CombatLogEntry } from '../types/game';
 import { ZONES } from '../constants/gameData';
 import ZoneSelector from './ZoneSelector';
 import FloatingNumbers from './FloatingNumbers';
 import type { FloatEvent } from './FloatingNumbers';
+import SpellsPanel from './SpellsPanel';
 import '../styles/CombatArena.css';
 
 function formatTime(ms: number): string {
@@ -22,6 +23,7 @@ function hpBarColor(pct: number): string {
 }
 
 interface Props {
+  player: Player;
   monster: Monster;
   combatLog: CombatLogEntry[];
   isRunning: boolean;
@@ -33,13 +35,14 @@ interface Props {
   onToggleCombat: () => void;
   onSelectZone: (zoneId: string) => void;
   onSelectMonster: (monsterId: string) => void;
+  onActivateMantra: (mantraId: string) => void;
 }
 
 const CombatArena: React.FC<Props> = ({
-  monster, combatLog, isRunning, totalKills,
+  player, monster, combatLog, isRunning, totalKills,
   currentZoneId, currentMonsterId, playerLevel,
   floatEvents,
-  onToggleCombat, onSelectZone, onSelectMonster,
+  onToggleCombat, onSelectZone, onSelectMonster, onActivateMantra,
 }) => {
   const logRef = useRef<HTMLDivElement>(null);
   const hpPct  = monster.maxHp > 0 ? monster.hp / monster.maxHp : 0;
@@ -146,6 +149,9 @@ const CombatArena: React.FC<Props> = ({
           <div className="strip-stat-label">EXP/kill</div>
         </div>
       </div>
+
+      {/* ── Spellbook & Mantras ── */}
+      <SpellsPanel player={player} onActivateMantra={onActivateMantra} />
 
       {/* ── Combat Log ── */}
       <div className="combat-log-card glass-card">

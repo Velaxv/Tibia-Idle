@@ -22,6 +22,7 @@ import { buildInitialAchievements, checkAchievements } from '../engine/achieveme
 import { buildInitialBestiary, processBestiaryKill } from '../engine/bestiary';
 import { saveGame, loadGame, resetGame } from '../hooks/useSaveLoad';
 import { useToasts } from '../hooks/useToasts';
+import { MANTRA_DEFS_BY_ID } from '../constants/mantrasData';
 
 import PlayerPanel   from './PlayerPanel';
 import CombatArena   from './CombatArena';
@@ -397,6 +398,33 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
     }
   }, [addToast]);
 
+  // ── Activate Mantra ───────────────────────────────────────────
+  const handleActivateMantra = useCallback((mantraId: string) => {
+    const mantra = MANTRA_DEFS_BY_ID[mantraId];
+    if (!mantra) return;
+
+    if (player.soulPoints < mantra.soulCost) {
+      addToast(`⚠️ Not enough Soul Points! (Need ${mantra.soulCost} SP)`, 'warning');
+      return;
+    }
+
+    setPlayer(prev => ({
+      ...prev,
+      soulPoints: prev.soulPoints - mantra.soulCost,
+      activeMantraId: mantraId,
+      mantraTicksRemaining: mantra.durationTicks,
+    }));
+
+    addToast(`🔮 Active Mantra: ${mantra.name}!`, 'mantra');
+    
+    setCombatLog(prev => appendLogs(prev, [{
+      id: uuidv4(),
+      timestamp: Date.now(),
+      message: `🔮 You activate the mantra: ${mantra.name}!`,
+      type: 'mantra',
+    }]));
+  }, [player.soulPoints, addToast]);
+
   // ── Prestige ─────────────────────────────────────────────────
   const handlePrestige = useCallback(() => {
     const newPrestige: PrestigeState = {
@@ -476,6 +504,7 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
           onOpenShop={() => setShowShop(true)}
         />
         <CombatArena
+          player={player}
           monster={monster}
           combatLog={combatLog}
           isRunning={isRunning}
@@ -487,6 +516,7 @@ const CombatSimulator: React.FC<CombatSimulatorProps> = ({ onReset }) => {
           onToggleCombat={handleToggleCombat}
           onSelectZone={handleSelectZone}
           onSelectMonster={handleSelectMonster}
+          onActivateMantra={handleActivateMantra}
         />
         <RightPanel
           player={player}

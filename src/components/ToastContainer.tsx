@@ -13,6 +13,8 @@ const TOAST_ICONS: Record<Toast['type'], string> = {
   'prestige':    '♾️',
   'info':        'ℹ️',
   'sell':        '💰',
+  'warning':     '⚠️',
+  'mantra':      '🔮',
 };
 
 interface Props {
