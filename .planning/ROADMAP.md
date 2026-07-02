@@ -9,7 +9,7 @@ A two-phase journey to build a high-fidelity client-side browser Idle RPG inspir
 - [x] **Phase 1: Core Engine & Vocation MVP** - Setup character selection, 2s combat engine, vocation-specific skills/passives, and a scrolling log.
 - [x] **Phase 2: Persistence & Offline Progress** - Implement state saving/loading and offline progress delta calculations.
 - [x] **Phase 3: Vocation Spells, Mantras & Cooldowns** - Implement active combat spells, Soul Point-based mantras, and cooldown management with UI displays.
-- [ ] **Phase 4: Equipment Stats, Expanded Shop & Loot Drops** - Implement weapon/armor defense stats, purchase and equip gear, and scale combat stats based on equipment.
+- [x] **Phase 4: Equipment Stats, Expanded Shop & Loot Drops** - Implement weapon/armor defense stats, purchase and equip gear, and scale combat stats based on equipment.
 - [ ] **Phase 5: Bestiary, Achievements & Prestige Panel** - Add bestiary UI panel with kill-count bonuses, achievements, and prestige upgrades (+XP/+Dmg).
 - [ ] **Phase 6: Advanced Hunting Grounds & Boss Spawns** - Add classic Tibia areas (Cyclopolis, Dragon Lair, PoI) and rare boss encounters.
 
@@ -83,7 +83,7 @@ Plans:
 
 **Plans:** 1 plan
 
-- [ ] 04-01: Combat defense formula, shop purchases, and equipping mechanics
+- [x] 04-01: Combat defense formula, shop purchases, and equipping mechanics
 
 ### Phase 5: Bestiary, Achievements & Prestige Panel
 
@@ -119,6 +119,6 @@ Plans:
 | 1. Core Engine & Vocation MVP | 2/2 | Complete | 2026-07-01 |
 | 2. Persistence & Offline Progress | 1/1 | Complete | 2026-07-02 |
 | 3. Vocation Spells, Mantras & Cooldowns | 1/1 | Complete | 2026-07-02 |
-| 4. Equipment Stats, Expanded Shop & Loot Drops | 0/1 | Pending | - |
+| 4. Equipment Stats, Expanded Shop & Loot Drops | 1/1 | Complete | 2026-07-02 |
 | 5. Bestiary, Achievements & Prestige Panel | 0/1 | Pending | - |
 | 6. Advanced Hunting Grounds & Boss Spawns | 0/1 | Pending | - |
