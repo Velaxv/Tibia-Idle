@@ -28,7 +28,7 @@ function makePlayer(overrides: Partial<Player>): Omit<Player, 'name' | 'vocation
 export const VOCATIONS_CONFIG: Record<Vocation, VocationDef> = {
   Knight: {
     id: 'Knight',
-    emoji: '⚔️',
+    emoji: '/vocations/Knight.png',
     color: '#ef4444',
     gradient: 'linear-gradient(135deg, rgba(239,68,68,0.25), rgba(185,28,28,0.15))',
     tagline: 'Master of steel and iron will',
@@ -45,7 +45,7 @@ export const VOCATIONS_CONFIG: Record<Vocation, VocationDef> = {
 
   Paladin: {
     id: 'Paladin',
-    emoji: '🏹',
+    emoji: '/vocations/Paladin.png',
     color: '#22c55e',
     gradient: 'linear-gradient(135deg, rgba(34,197,94,0.22), rgba(21,128,61,0.12))',
     tagline: 'Swift archer blessed by the gods',
@@ -61,7 +61,7 @@ export const VOCATIONS_CONFIG: Record<Vocation, VocationDef> = {
 
   Monk: {
     id: 'Monk',
-    emoji: '🥋',
+    emoji: '/vocations/Monk.png',
     color: '#a78bfa',
     gradient: 'linear-gradient(135deg, rgba(167,139,250,0.22), rgba(109,40,217,0.12))',
     tagline: 'Disciplined fist fighter and healer',
@@ -77,7 +77,7 @@ export const VOCATIONS_CONFIG: Record<Vocation, VocationDef> = {
 
   Sorcerer: {
     id: 'Sorcerer',
-    emoji: '🔥',
+    emoji: '/vocations/Sorcerer.png',
     color: '#f97316',
     gradient: 'linear-gradient(135deg, rgba(249,115,22,0.22), rgba(194,65,12,0.12))',
     tagline: 'Wielder of destructive arcane power',
@@ -93,7 +93,7 @@ export const VOCATIONS_CONFIG: Record<Vocation, VocationDef> = {
 
   Druid: {
     id: 'Druid',
-    emoji: '🌿',
+    emoji: '/vocations/Druid.png',
     color: '#10b981',
     gradient: 'linear-gradient(135deg, rgba(16,185,129,0.22), rgba(6,95,70,0.12))',
     tagline: 'Nature\'s guardian and powerful healer',
