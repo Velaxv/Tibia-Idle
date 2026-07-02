@@ -76,9 +76,13 @@ const CombatArena: React.FC<Props> = ({
           </div>
           <div
             className={`monster-sprite ${isDying ? 'dying' : ''}`}
-            style={{ '--monster-color': monster.color } as React.CSSProperties}
+            style={{ '--monster-color': monster.color, display: 'flex', alignItems: 'center', justifyContent: 'center' } as React.CSSProperties}
           >
-            {monster.sprite}
+            {monster.sprite.includes('.') || monster.sprite.startsWith('/') ? (
+              <img src={monster.sprite} alt={monster.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+            ) : (
+              monster.sprite
+            )}
           </div>
         </div>
 
